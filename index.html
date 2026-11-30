@@ -13,7 +13,11 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:300 15px/1.65 var(--sans)}
 b,strong{font-weight:500}
-header{padding:28px 16px 0;text-align:center}
+header{padding:28px 16px 0;text-align:center;position:relative}
+#bigText{position:absolute;top:14px;right:14px;font-size:14px;letter-spacing:.04em;text-transform:none;padding:6px 10px;line-height:1}
+html.big header,html.big .bar,html.big main,html.big footer,html.big .hero figcaption{zoom:1.25}
+html.big .hint{font-size:13px}
+html.big .tape{font-size:16px}
 .mark{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5vw,40px);letter-spacing:.24em;margin:0;padding-left:.24em;line-height:1.1}
 .loc{font-size:11px;letter-spacing:.32em;color:var(--mut);margin:8px 0 0;padding-left:.32em}
 .rule{width:56px;height:1px;background:var(--red);border:0;margin:16px auto 0}
@@ -52,6 +56,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 </head>
 <body>
 <header>
+<button id="bigText" aria-pressed="false" aria-label="Larger text" title="Larger text">A<span style="font-size:1.3em">A</span></button>
+<script>(function(){var b=document.getElementById('bigText'),r=document.documentElement,on=false;try{on=localStorage.getItem('bigText')==='1';}catch(e){}function set(v){on=v;r.classList.toggle('big',v);b.setAttribute('aria-pressed',v?'true':'false');try{localStorage.setItem('bigText',v?'1':'0');}catch(e){}}set(on);b.addEventListener('click',function(){set(!on);window.dispatchEvent(new Event('resize'));});})();</script>
 <h1 class="mark">528 PARK AVENUE</h1>
 <p class="loc">PARK CITY · UTAH</p>
 <hr class="rule">
