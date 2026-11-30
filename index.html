@@ -28,12 +28,24 @@ li{margin:2px 0}
 .small{font-size:13px;color:var(--mut)}
 .tape{position:absolute;transform:translate(-50%,-140%);background:#fff;color:#1d1c19;font:600 13px/1.2 system-ui,sans-serif;padding:3px 8px;border-radius:999px;border:1.5px solid #e5322d;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
 .tape.live{opacity:.8}
+.how{margin:8px 0 0;font-size:13px}
+.how summary{cursor:pointer;font-weight:600}
+.how ul{margin:4px 0 0}
 </style>
 </head>
 <body>
 <header>
 <h1>528 Park Ave, 3D sketch (iteration 1)</h1>
 <p class="sub">Built from your notebook dimensions. Drag to orbit, pinch or scroll to zoom.</p>
+<details class="how" open><summary>How to use this sketch</summary>
+<ul>
+<li><b>Move around:</b> drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</li>
+<li><b>View:</b> jump to a preset angle: 3D from the southeast, Plan (straight down), Looking north, or Street (from the west, Park Ave side).</li>
+<li><b>Level:</b> show both floors, only the top floor, or only the lower floor.</li>
+<li><b>Walls:</b> Ghost makes every wall see-through, Solid shows them all. South + east ghost keeps just the two walls facing the default camera see-through so you can look inside.</li>
+<li><b>Tape:</b> turn on Measure, then click two surfaces to measure between them. Straight lines snaps the measurement to the main direction (wall to wall, floor to ceiling); turn it off to measure diagonally. Clear removes all measurements. Measurements are in feet and inches, to the nearest ¼″.</li>
+<li><b>Show:</b> Roof adds the roof, Ground shows the sloping site, Headroom plane shows the red 6′8″ clearance line over the stair, and Furniture adds the movable furniture (off shows only the built-ins).</li>
+</ul></details>
 </header>
 <div class="bar">
 <div class="grp"><b>View</b>
@@ -61,7 +73,7 @@ li{margin:2px 0}
 <button data-tog="roof" aria-pressed="false">Roof</button>
 <button data-tog="ground" aria-pressed="true">Ground</button>
 <button data-tog="hr" aria-pressed="false">Headroom plane</button>
-<button data-tog="furn" aria-pressed="true">Furniture</button>
+<button data-tog="furn" aria-pressed="false">Furniture</button>
 </div>
 </div>
 <div id="view"><div class="hint">drag: orbit, two fingers: pan, pinch: zoom</div></div>
@@ -626,7 +638,7 @@ function dim(a,b,text){
   dimG.add(sprite(text,m.x,m.y+8,m.z));
 }
 
-var state={level:'both',walls:'solid',seGhost:true,roof:false,ground:true,dims:false,stair:'north',view:'iso',code:'utah',cut:'flat',hr:false,type:'winder',furn:true};
+var state={level:'both',walls:'solid',seGhost:true,roof:false,ground:true,dims:false,stair:'north',view:'iso',code:'utah',cut:'flat',hr:false,type:'winder',furn:false};
 
 function buildDynamic(){
   clear(lowerDyn); clear(topDyn); clear(dimG); clear(hrG);
