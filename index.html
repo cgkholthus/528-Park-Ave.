@@ -3,40 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>528 Park Ave 3D sketch, iteration 1</title>
+<title>528 Park Avenue · Park City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ee;--fg:#2a2823;--mut:#6d6a60;--line:#d9d5c8;--chip:#fff;--acc:#1d6b6b;--accfg:#fff;--warn:#fff4e0;--warnfg:#6a4300}
-@media (prefers-color-scheme:dark){:root{--bg:#1d1c19;--fg:#ece9e0;--mut:#a29f94;--line:#3a3833;--chip:#292823;--acc:#6cc3c0;--accfg:#10201f;--warn:#33291a;--warnfg:#f0cf95}}
+:root{--bg:#FBFAF7;--fg:#1F1F1D;--mut:#8C8577;--line:#E4E0D6;--chip:#FBFAF7;--acc:#1F1F1D;--accfg:#FBFAF7;--red:#9B2F24;--sand:#C9B79C;--warn:#F4EEE6;--warnfg:#6B3A22;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1A18;--fg:#EEEAE2;--mut:#A39C8E;--line:#3A3732;--chip:#1B1A18;--acc:#EEEAE2;--accfg:#1B1A18;--red:#D0715F;--warn:#2B2520;--warnfg:#E9C7A8}}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:14px 14px 4px}
-h1{font-size:19px;font-weight:600;margin:0}
-.sub{color:var(--mut);font-size:13px;margin:2px 0 0}
-.bar{padding:8px 14px 0;display:flex;flex-wrap:wrap;gap:6px 14px}
-.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.grp b{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
-button{font:inherit;font-size:13px;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:300 15px/1.65 var(--sans)}
+b,strong{font-weight:500}
+header{padding:28px 16px 0;text-align:center}
+.mark{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5vw,40px);letter-spacing:.24em;margin:0;padding-left:.24em;line-height:1.1}
+.loc{font-size:11px;letter-spacing:.32em;color:var(--mut);margin:8px 0 0;padding-left:.32em}
+.rule{width:56px;height:1px;background:var(--red);border:0;margin:16px auto 0}
+.sub{color:var(--mut);font-size:13px;margin:12px auto 0;max-width:560px}
+.hero{margin:22px 0 0}
+.hero img{display:block;width:100%;height:clamp(220px,46vw,560px);object-fit:cover}
+.hero figcaption{font-size:11px;letter-spacing:.24em;color:var(--mut);text-align:center;margin:10px 0 0}
+.how{margin:22px auto 0;max-width:720px;text-align:left;font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 2px}
+.how summary{cursor:pointer;font-size:11px;letter-spacing:.24em;font-weight:500;text-transform:uppercase;text-align:center;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:" +";color:var(--red)}
+.how[open] summary::after{content:" \2013"}
+.how ul{margin:8px 0 2px}
+.bar{padding:22px 16px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
+.grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.grp b{font-size:11px;font-weight:500;color:var(--mut);text-transform:uppercase;letter-spacing:.2em;margin-right:4px}
+button{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:0;padding:7px 12px;cursor:pointer;transition:border-color .15s}
+button:hover{border-color:var(--fg)}
 button[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-#view{margin:10px 0 0;width:100%;height:min(66vh,620px);min-height:340px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+#view{margin:16px 0 0;width:100%;height:min(68vh,640px);min-height:340px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
 #view canvas{display:block;width:100%;height:100%}
-.hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mut);pointer-events:none}
-main{padding:12px 14px 28px;max-width:820px}
-h2{font-size:14px;font-weight:600;margin:16px 0 4px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.08em;color:var(--mut);pointer-events:none}
+main{padding:20px 16px 40px;max-width:820px;margin:0 auto}
+h2{font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:.14em;text-transform:uppercase;margin:28px 0 6px}
 ul{margin:4px 0;padding-left:18px}
-li{margin:2px 0}
-.note{background:var(--warn);color:var(--warnfg);border-radius:10px;padding:8px 11px;font-size:13px;margin:8px 0}
+li{margin:3px 0}
+.note{background:var(--warn);color:var(--warnfg);border-left:2px solid var(--red);padding:10px 13px;font-size:13px;margin:8px 0}
 .small{font-size:13px;color:var(--mut)}
-.tape{position:absolute;transform:translate(-50%,-140%);background:#fff;color:#1d1c19;font:600 13px/1.2 system-ui,sans-serif;padding:3px 8px;border-radius:999px;border:1.5px solid #e5322d;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px;font-size:11px;letter-spacing:.24em;color:var(--mut)}
+.tape{position:absolute;transform:translate(-50%,-140%);background:#fff;color:#1F1F1D;font:500 13px/1.2 var(--sans);padding:3px 9px;border:1.5px solid #9B2F24;box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap}
 .tape.live{opacity:.8}
-.how{margin:8px 0 0;font-size:13px}
-.how summary{cursor:pointer;font-weight:600}
-.how ul{margin:4px 0 0}
 </style>
 </head>
 <body>
 <header>
-<h1>528 Park Ave, 3D sketch (iteration 1)</h1>
-<p class="sub">Built from your notebook dimensions. Drag to orbit, pinch or scroll to zoom.</p>
+<h1 class="mark">528 PARK AVENUE</h1>
+<p class="loc">PARK CITY · UTAH</p>
+<hr class="rule">
+<p class="sub">A working 3D sketch of the top-floor home and the lower level, built from field measurements and the floor plan.</p>
+</header>
+<figure class="hero"><img src="kitchen.jpg" alt="Rendering of the kitchen: white shaker cabinets, Taj Mahal quartzite counters, live-edge shelves, dark oak floor and the rusted steel stair rail"><figcaption>KITCHEN RENDERING</figcaption></figure>
 <details class="how" open><summary>How to use this sketch</summary>
 <ul>
 <li><b>Move around:</b> drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</li>
@@ -46,7 +64,7 @@ li{margin:2px 0}
 <li><b>Tape:</b> turn on Measure, then click two surfaces to measure between them. Straight lines snaps the measurement to the main direction (wall to wall, floor to ceiling); turn it off to measure diagonally. Clear removes all measurements. Measurements are in feet and inches, to the nearest ¼″.</li>
 <li><b>Show:</b> Roof adds the roof, Ground shows the sloping site, Headroom plane shows the red 6′8″ clearance line over the stair, and Furniture adds the movable furniture (off shows only the built-ins).</li>
 </ul></details>
-</header>
+
 <div class="bar">
 <div class="grp"><b>View</b>
 <button data-view="iso" aria-pressed="true">3D (from SE)</button>
@@ -120,6 +138,7 @@ li{margin:2px 0}
 <li>Sink and cooktop depth positions are measured from the room edge of the counter in your sketch, with the wall behind the faucet.</li>
 </ul>
 </main>
+<footer>528 PARK AVENUE · PARK CITY, UTAH</footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -132,7 +151,7 @@ var HOZ0=106, HOH=188; // hall opening in the east wall: z 106 to 142 (36″ wid
 var WZ0=11.6, WZ1=57.6, DZ0=84.9, DZ1=119, DHEAD=190, WHEAD=193;
 var SLAB_B=92, SLAB_T=108, CEIL=207, ROOF_T=219, PAR_T=237;
 var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-var BG=dark?0x1d1c19:0xf6f4ee, EDGE=dark?0xd8d3c4:0x2e2a26;
+var BG=dark?0x1b1a18:0xfbfaf7, EDGE=dark?0xd8d3c4:0x2e2a26;
 
 var wrap=document.getElementById('view');
 var renderer=new THREE.WebGLRenderer({antialias:true});
