@@ -42,6 +42,9 @@ ul{margin:4px 0;padding-left:18px}
 li{margin:3px 0}
 .note{background:var(--warn);color:var(--warnfg);border-left:2px solid var(--red);padding:10px 13px;font-size:13px;margin:8px 0}
 .small{font-size:13px;color:var(--mut)}
+.pic{margin:10px 0 0}
+.pic img{display:block;width:100%;height:auto}
+.pic figcaption{font-size:11px;letter-spacing:.24em;color:var(--mut);margin:8px 0 0}
 footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px;font-size:11px;letter-spacing:.24em;color:var(--mut)}
 .tape{position:absolute;transform:translate(-50%,-140%);background:#fff;color:#1F1F1D;font:500 13px/1.2 var(--sans);padding:3px 9px;border:1.5px solid #9B2F24;box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap}
 .tape.live{opacity:.8}
@@ -54,7 +57,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 <hr class="rule">
 <p class="sub">A working 3D sketch of the top-floor home and the lower level, built from field measurements and the floor plan.</p>
 </header>
-<figure class="hero"><img src="kitchen.jpg" alt="Rendering of the kitchen: white shaker cabinets, Taj Mahal quartzite counters, live-edge shelves, dark oak floor and the rusted steel stair rail"><figcaption>KITCHEN RENDERING</figcaption></figure>
+<figure class="hero"><img src="kitchen-eye.jpg" alt="Eye-level rendering of the kitchen: white shaker cabinets, oven, quartzite counters, white-painted brick walls, mountain views through the windows and the rusted steel stair rail"><figcaption>THE KITCHEN</figcaption></figure>
 <details class="how" open><summary>How to use this sketch</summary>
 <ul>
 <li><b>Move around:</b> drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</li>
@@ -96,6 +99,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 </div>
 <div id="view"><div class="hint">drag: orbit, two fingers: pan, pinch: zoom</div></div>
 <main>
+<h2>Renderings</h2>
+<figure class="pic"><img src="kitchen.jpg" alt="Overhead rendering of the kitchen and stair rail" loading="lazy"><figcaption>KITCHEN FROM ABOVE</figcaption></figure>
 <div class="note" id="warn"></div>
 <h2 id="codeTitle">Stair to code</h2>
 <ul id="stairSpec"></ul>
