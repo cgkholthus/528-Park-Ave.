@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 <ul><li>Along the north wall, 36″ deep (north to south, the same as the stair width). Coming down the stair you face a 20″ deep closet (56″ to 76″ from the west wall) with two 18″ doors facing the bottom step. Behind it, floor-to-ceiling white cabinets run from the west wall to 56″, with their doors facing the room (three 19″ doors). A 36″ landing stays clear between the closet doors and the bottom step, which is 112″ from the west wall. Both follow the stair options: with the straight stair the bottom step moves and they shift to keep the 36″ landing.</li></ul>
 <h2>Lower level: living and dining</h2>
 <ul><li>Living at the street end: a 55″ TV on the west wall, a compact charcoal L sectional facing it (64″ run, with the chaise along the south wall reaching toward the TV, about 66″ from couch to screen), a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit), and an armless black corduroy swivel chair with tufting and a chrome five-star base at the north end of the couch, turned toward the coffee table.</li>
-<li>Dining at the east end: a 54″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four white molded-plastic bucket chairs on wood dowel legs set on the diagonals.</li>
+<li>Dining at the east end: a 54″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four armless white molded-plastic bucket chairs on wood dowel legs set on the diagonals and tucked well under the top.</li>
 <li>A 36″ walkway stays clear in front of the laundry and the stair landing, and about 33″ stays clear along the east wall to the bedroom hall. Turn on Furniture to see all of it.</li></ul>
 <h2>Couch</h2>
 <ul id="couchSpec"></ul>
@@ -662,7 +662,7 @@ mats.cab=lam(0xf7f5f0);
   function bucket(x,z){
     var c=new THREE.Group(); c.position.set(x,0,z); c.rotation.y=Math.atan2(cx-x,cz-z); g.add(c);
     rbox(c,-9.3,9.3,16.5,18.2,-8,9,4,shell,0.8);
-    var back=new THREE.Mesh(new THREE.CylinderGeometry(9.8,9.2,13,24,1,true,Math.PI-1.75,3.5),shell); back.material.side=THREE.DoubleSide; back.position.set(0,24.6,1); back.rotation.x=-0.12; c.add(back);
+    var back=new THREE.Mesh(new THREE.CylinderGeometry(9.8,9.2,13,24,1,true,Math.PI-1.1,2.2),shell); back.material.side=THREE.DoubleSide; back.position.set(0,24.6,1); back.rotation.x=-0.12; c.add(back);
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
       var lo=new THREE.Vector3(s[0]*10,0,s[1]*9), hi=new THREE.Vector3(s[0]*6,16.5,s[1]*5.5), d=hi.clone().sub(lo), L=d.length();
       var lg=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.5,L,8),oak); lg.position.set((lo.x+hi.x)/2,(lo.y+hi.y)/2,(lo.z+hi.z)/2);
@@ -670,7 +670,7 @@ mats.cab=lam(0xf7f5f0);
     });
     var wire=lam(0x2a2a2a); box(c,-8,8,7.6,8,-0.2,0.2,wire,null); box(c,-0.2,0.2,7.6,8,-7.5,7.5,wire,null);
   }
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){bucket(cx+s[0]*23.5,cz+s[1]*23.5);});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){bucket(cx+s[0]*18.4,cz+s[1]*18.4);});
   furn(g,n0);
 })();
 // roof and parapet for the whole house, built as one run with no seams; outlines drawn once
