@@ -26,6 +26,8 @@ ul{margin:4px 0;padding-left:18px}
 li{margin:2px 0}
 .note{background:var(--warn);color:var(--warnfg);border-radius:10px;padding:8px 11px;font-size:13px;margin:8px 0}
 .small{font-size:13px;color:var(--mut)}
+.tape{position:absolute;transform:translate(-50%,-140%);background:#fff;color:#1d1c19;font:600 13px/1.2 system-ui,sans-serif;padding:3px 8px;border-radius:999px;border:1.5px solid #e5322d;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+.tape.live{opacity:.8}
 </style>
 </head>
 <body>
@@ -50,11 +52,15 @@ li{margin:2px 0}
 <button data-walls="solid" aria-pressed="true">Solid</button>
 <button data-tog="seGhost" aria-pressed="true">South + east ghost</button>
 </div>
+<div class="grp"><b>Tape</b>
+<button data-tog="measure" aria-pressed="false">Measure</button>
+<button data-tog="snap" aria-pressed="true">Straight lines</button>
+<button data-tape="clear">Clear</button>
+</div>
 <div class="grp"><b>Show</b>
 <button data-tog="roof" aria-pressed="false">Roof</button>
 <button data-tog="ground" aria-pressed="true">Ground</button>
 <button data-tog="hr" aria-pressed="false">Headroom plane</button>
-<button data-tog="dims" aria-pressed="false">Dimensions</button>
 <button data-tog="furn" aria-pressed="true">Furniture</button>
 </div>
 </div>
@@ -928,7 +934,72 @@ if(window.ResizeObserver)new ResizeObserver(resize).observe(wrap);
 window.addEventListener('resize',resize);
 
 buildDynamic(); applyMaterial(); applyVis(); resize(); setView('iso');
-(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
+// measuring tape: with Measure on, click two surfaces to measure between them (straight lines snap to the main axis)
+var tapeUpd=(function(){
+  state.measure=false; state.snap=true;
+  var rc=new THREE.Raycaster(), el=renderer.domElement, tapeG=new THREE.Group(); scene.add(tapeG);
+  var mk=new THREE.MeshBasicMaterial({color:0xe5322d,depthTest:false}), ln=new THREE.MeshBasicMaterial({color:0xe5322d,depthTest:false});
+  var tapes=[], A=null, prev=null, down=null, lastMove=0;
+  var hint=wrap.querySelector?wrap.querySelector('.hint'):null, hint0=hint?hint.textContent:'';
+  function shown(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
+  function pick(ev){
+    var r=el.getBoundingClientRect(), v=new THREE.Vector2(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1);
+    rc.setFromCamera(v,camera);
+    var hits=rc.intersectObjects(scene.children,true), i, o, m;
+    for(i=0;i<hits.length;i++){
+      o=hits[i].object; if(!o.isMesh||o.parent===tapeG||!shown(o))continue;
+      m=Array.isArray(o.material)?o.material[0]:o.material; if(m&&m.transparent&&m.opacity<0.3)continue;
+      return hits[i].point.clone();
+    }
+    return null;
+  }
+  function snapB(a,b){
+    if(!state.snap)return b;
+    var d=[Math.abs(b.x-a.x),Math.abs(b.y-a.y),Math.abs(b.z-a.z)], k=d.indexOf(Math.max(d[0],d[1],d[2])), c=a.clone();
+    if(k===0)c.x=b.x; else if(k===1)c.y=b.y; else c.z=b.z; return c;
+  }
+  function fmt(n){
+    var q=Math.round(n*4)/4, ft=Math.floor(q/12), r=q-ft*12, w=Math.floor(r), f={0:'',0.25:'¼',0.5:'½',0.75:'¾'}[r-w];
+    return ft?ft+'′ '+w+f+'″  ('+Math.floor(q)+f+'″)':w+f+'″';
+  }
+  function dot(p){var s=new THREE.Mesh(new THREE.SphereGeometry(1.3,12,8),mk); s.position.copy(p); s.renderOrder=999; tapeG.add(s); return s;}
+  function bar(a,b){
+    var d=b.clone().sub(a), L=d.length(), c=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,Math.max(L,0.01),8),ln);
+    c.position.copy(a).add(b).multiplyScalar(0.5); if(L>0)c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+    c.renderOrder=999; tapeG.add(c); return c;
+  }
+  function label(txt,live){var d=document.createElement('div'); d.className='tape'+(live?' live':''); d.textContent=txt; wrap.appendChild(d); return d;}
+  function drop(t){t.objs.forEach(function(o){tapeG.remove(o); o.geometry.dispose();}); t.el.remove();}
+  function clearPrev(){if(prev){drop(prev); prev=null;}}
+  function make(a,b,live,extra){var t={a:a,b:b,objs:(extra||[]).concat([dot(b),bar(a,b)]),el:label(fmt(a.distanceTo(b)),live)}; return t;}
+  el.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];});
+  el.addEventListener('pointerup',function(e){
+    if(!state.measure||!down)return;
+    var moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]); down=null; if(moved>5)return;
+    var p=pick(e); if(!p)return;
+    if(!A){A={p:p,dot:dot(p)}; return;}
+    clearPrev(); tapes.push(make(A.p,snapB(A.p,p),false,[A.dot])); A=null;
+  });
+  el.addEventListener('pointermove',function(e){
+    if(!state.measure||!A||down)return;
+    var now=performance.now(); if(now-lastMove<40)return; lastMove=now;
+    var p=pick(e); clearPrev(); if(p)prev=make(A.p,snapB(A.p,p),true);
+  });
+  document.querySelectorAll('[data-tape="clear"]').forEach(function(b){b.addEventListener('click',function(){
+    clearPrev(); tapes.forEach(drop); tapes=[]; if(A){tapeG.remove(A.dot); A=null;}
+  });});
+  return function(){
+    if(!state.measure&&A){tapeG.remove(A.dot); A=null; clearPrev();}
+    el.style.cursor=state.measure?'crosshair':'';
+    if(hint)hint.textContent=state.measure?(A?'click the second point (drag still orbits)':'measure: click the first point'):hint0;
+    var w=wrap.clientWidth, h=wrap.clientHeight, all=prev?tapes.concat([prev]):tapes;
+    all.forEach(function(t){
+      var m=t.a.clone().add(t.b).multiplyScalar(0.5).project(camera), ok=m.z>-1&&m.z<1;
+      t.el.style.display=ok?'':'none'; t.el.style.left=((m.x+1)/2*w)+'px'; t.el.style.top=((1-m.y)/2*h)+'px';
+    });
+  };
+})();
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);tapeUpd();})();
 })();
 </script>
 </body>
