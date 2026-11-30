@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 <h2>Lower level: cabinets at the foot of the stair</h2>
 <ul><li>Along the north wall, 36″ deep (north to south, the same as the stair width). Coming down the stair you face a 20″ deep closet (56″ to 76″ from the west wall) with two 18″ doors facing the bottom step. Behind it, floor-to-ceiling white cabinets run from the west wall to 56″, with their doors facing the room (three 19″ doors). A 36″ landing stays clear between the closet doors and the bottom step, which is 112″ from the west wall. Both follow the stair options: with the straight stair the bottom step moves and they shift to keep the 36″ landing.</li></ul>
 <h2>Lower level: living and dining</h2>
-<ul><li>Living at the street end: a 55″ TV on the west wall, a compact charcoal L sectional facing it (64″ run, with the chaise along the south wall reaching toward the TV, about 66″ from couch to screen), a white oak coffee table on black legs, and a small 22″ cognac leather club chair at the north end of the couch, turned toward the coffee table.</li>
+<ul><li>Living at the street end: a 55″ TV on the west wall, a compact charcoal L sectional facing it (64″ run, with the chaise along the south wall reaching toward the TV, about 66″ from couch to screen), a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit), and an armless black corduroy swivel chair with tufting and a chrome five-star base at the north end of the couch, turned toward the coffee table.</li>
 <li>Dining at the east end: a 54″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four white molded-plastic bucket chairs on wood dowel legs set on the diagonals.</li>
 <li>A 36″ walkway stays clear in front of the laundry and the stair landing, and about 33″ stays clear along the east wall to the bedroom hall. Turn on Furniture to see all of it.</li></ul>
 <h2>Couch</h2>
@@ -623,14 +623,33 @@ mats.cab=lam(0xf7f5f0);
     var pg=new THREE.Group(), ps=new THREE.Group(); pg.position.set(p[0],26,p[1]); pg.rotation.y=Math.PI/2; pg.rotation.z=p[2]; g.add(pg);
     ps.rotation.x=Math.PI/2; pg.add(ps); rbox(ps,-7.5,7.5,-2.4,2.4,-7.5,7.5,5,p[3]==='pillowA'?lam(0x4f7a5a):lam(0xe8e1d1),2);
   });
-  // coffee table: white oak top on black legs, in front of the run and north of the chaise
-  box(g,30,50,14.5,16,80,104,oak,eDark);
-  [[31.5,81.5],[48.5,81.5],[31.5,102.5],[48.5,102.5]].forEach(function(p){box(g,p[0]-0.6,p[0]+0.6,0,14.5,p[1]-0.6,p[1]+0.6,legD,null);});
-  // small cognac leather club chair (22" square) at the north end of the couch, turned toward the coffee table
-  (function(){var c=new THREE.Group(); c.position.set(61,0,55); c.rotation.y=Math.atan2(40-61,92-55); g.add(c);
-    rbox(c,-11,11,3,14,-11,11,2,cog); rbox(c,-11,11,14,27,-11,-6,2.5,cog); rbox(c,-11,-7.5,14,20,-6,11,2,cog); rbox(c,7.5,11,14,20,-6,11,2,cog);
-    rbox(c,-7.5,7.5,14,17.5,-6,10.5,2,cog2,1.2);
-    [[-9,-9],[9,-9],[-9,9],[9,9]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.6,3,8),legD); l.position.set(p[0],1.5,p[1]); c.add(l);});
+  // coffee table: carved giltwood with a cream onyx top, cabriole legs with scroll feet, a cream center panel on the long aprons
+  (function(){
+    var x0=29, x1=51, z0=78, z1=106, gilt=lam(0xc29a5c), gilt2=lam(0x9c7a45), cream=lam(0xece2cf);
+    var om=new THREE.MeshLambertMaterial({map:mats.seat.map,color:0xf3e2c4});
+    rbox(g,x0,x1,16,17.4,z0,z1,1.2,om,0.5);
+    rbox(g,x0+0.6,x1-0.6,14.6,16,z0+0.6,z1-0.6,1,gilt,0.5);
+    box(g,x0+1.6,x1-1.6,10.5,14.6,z0+1.6,z1-1.6,gilt2,null);
+    [x0+1.5,x1-1.6].forEach(function(x,i){ box(g,x,x+0.1,10.8,14.3,z0+8,z1-8,cream,null); box(g,i?x+0.1:x-0.3,i?x+0.4:x,12,13.2,z0+11,z1-11,gilt,null); });
+    [[x0+2.2,z0+2.2,-1,-1],[x1-2.2,z0+2.2,1,-1],[x0+2.2,z1-2.2,-1,1],[x1-2.2,z1-2.2,1,1]].forEach(function(c){
+      var dx=c[2]*0.707, dz=c[3]*0.707, p=function(o,y){return new THREE.Vector3(c[0]+dx*o,y,c[1]+dz*o);};
+      var cv=new THREE.CubicBezierCurve3(p(0,14.6),p(3.2,10),p(-1.8,4),p(1.4,1));
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,1.05,10,false),gilt));
+      var knee=new THREE.Mesh(new THREE.SphereGeometry(1.7,12,8),gilt); knee.position.copy(p(1.2,13)); g.add(knee);
+      var foot=new THREE.Mesh(new THREE.SphereGeometry(1.35,12,8),gilt2); foot.scale.set(1,0.6,1); foot.position.copy(p(1.6,0.8)); g.add(foot);
+    });
+  })();
+  // swivel easy chair in black corduroy: armless, tufted seat and back, chrome five-star base, turned toward the coffee table
+  (function(){var c=new THREE.Group(); c.position.set(60,0,54); c.rotation.y=Math.atan2(40-60,92-54); g.add(c);
+    var cord=lam(0x2c2d2f), tuft=lam(0x1c1c1e), chrome=mats.applChrome, k, arm;
+    for(k=0;k<5;k++){arm=new THREE.Group(); arm.rotation.y=k*2*Math.PI/5+0.3; c.add(arm); box(arm,0,12.5,0.7,1.7,-0.8,0.8,chrome,null); box(arm,11.5,13,0,0.7,-0.9,0.9,tuft,null);}
+    var col=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.6,8,14),chrome); col.position.y=5.5; c.add(col);
+    var cone=new THREE.Mesh(new THREE.CylinderGeometry(7,2,3,20),cord); cone.position.y=10.5; c.add(cone);
+    rbox(c,-12.5,12.5,11.5,16.5,-12,12.5,4,cord,1.5); rbox(c,-12,12,16,19.5,-10,13,4,cord,1.6);
+    var bk=new THREE.Group(); bk.position.set(0,17,-10.5); bk.rotation.x=-0.26; c.add(bk);
+    rbox(bk,-12,12,0,21,-3.2,3.2,4,cord,2);
+    [[-4.5,8],[4.5,8],[-4.5,15],[4.5,15]].forEach(function(t){var b=new THREE.Mesh(new THREE.SphereGeometry(0.6,8,6),tuft); b.position.set(t[0],t[1],3.1); bk.add(b);});
+    [[-5,2],[5,2],[0,7],[-5,9],[5,9]].forEach(function(t){var b=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,6),tuft); b.position.set(t[0],19.4,t[1]); c.add(b);});
   })();
   // 54" round dining table, 30" high: white marble top on the same bronze trumpet pedestal as the counter table
   var cx=172, cz=107, R=27, th=30;
