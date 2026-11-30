@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>528 Park Ave 3D sketch, iteration 1</title>
+<style>
+:root{--bg:#f6f4ee;--fg:#2a2823;--mut:#6d6a60;--line:#d9d5c8;--chip:#fff;--acc:#1d6b6b;--accfg:#fff;--warn:#fff4e0;--warnfg:#6a4300}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1c19;--fg:#ece9e0;--mut:#a29f94;--line:#3a3833;--chip:#292823;--acc:#6cc3c0;--accfg:#10201f;--warn:#33291a;--warnfg:#f0cf95}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:14px 14px 4px}
+h1{font-size:19px;font-weight:600;margin:0}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 0}
+.bar{padding:8px 14px 0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.grp b{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+button{font:inherit;font-size:13px;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#view{margin:10px 0 0;width:100%;height:min(66vh,620px);min-height:340px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+#view canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mut);pointer-events:none}
+main{padding:12px 14px 28px;max-width:820px}
+h2{font-size:14px;font-weight:600;margin:16px 0 4px}
+ul{margin:4px 0;padding-left:18px}
+li{margin:2px 0}
+.note{background:var(--warn);color:var(--warnfg);border-radius:10px;padding:8px 11px;font-size:13px;margin:8px 0}
+.small{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+<h1>528 Park Ave, 3D sketch (iteration 1)</h1>
+<p class="sub">Built from your notebook dimensions. Drag to orbit, pinch or scroll to zoom.</p>
+</header>
+<div class="bar">
+<div class="grp"><b>View</b>
+<button data-view="iso" aria-pressed="true">3D (from SE)</button>
+<button data-view="plan" aria-pressed="false">Plan</button>
+<button data-view="north" aria-pressed="false">Looking north</button>
+<button data-view="west" aria-pressed="false">Street (west)</button>
+</div>
+<div class="grp"><b>Level</b>
+<button data-level="both" aria-pressed="true">Both</button>
+<button data-level="top" aria-pressed="false">Top</button>
+<button data-level="lower" aria-pressed="false">Lower</button>
+</div>
+<div class="grp"><b>Walls</b>
+<button data-walls="ghost" aria-pressed="false">Ghost</button>
+<button data-walls="solid" aria-pressed="true">Solid</button>
+<button data-tog="seGhost" aria-pressed="true">South + east ghost</button>
+</div>
+<div class="grp"><b>Show</b>
+<button data-tog="roof" aria-pressed="false">Roof</button>
+<button data-tog="ground" aria-pressed="true">Ground</button>
+<button data-tog="hr" aria-pressed="false">Headroom plane</button>
+<button data-tog="dims" aria-pressed="false">Dimensions</button>
+</div>
+<div class="grp"><b>Code</b>
+<button data-code="utah" aria-pressed="true">Utah IRC (8″ / 9″)</button>
+<button data-code="nat" aria-pressed="false">National (7¾″ / 10″)</button>
+</div>
+<div class="grp"><b>Stair type</b>
+<button data-type="straight" aria-pressed="false">Straight</button>
+<button data-type="winder" aria-pressed="true">Winder (alt)</button>
+</div>
+<div class="grp"><b>Floor cut</b>
+<button data-cut="diag" aria-pressed="false">Diagonal (headroom)</button>
+<button data-cut="flat" aria-pressed="true">Flat</button>
+</div>
+</div>
+<div id="view"><div class="hint">drag: orbit, two fingers: pan, pinch: zoom</div></div>
+<main>
+<div class="note" id="warn"></div>
+<h2 id="codeTitle">Stair to code</h2>
+<ul id="stairSpec"></ul>
+<h2>Kitchen counter</h2>
+<ul id="counterSpec"></ul>
+<h2>South wall: closet, fridge, pantry</h2>
+<ul id="southSpec"><li>Everything is 23″ deep against the south wall, in the 23″ space south of the street door.</li>
+<li>West to east: coat, vacuum and mop closet (20″ wide, floor to ceiling, two doors), a 12″ pantry (two doors), the refrigerator column, then the freezer column at the east end. No cabinets past the freezer. The closet and pantry together are 32″, the reach of the open entry door, so the fridge and freezer clear the swing.</li>
+<li>Refrigerator: Thermador Freedom 24″ panel-ready column, 13 cu ft, 23¾″ wide × 24″ deep × 83¾″ tall (cutout 24″ × 25″ × 84″). It is a fridge only, no freezer.</li>
+<li>Freezer: Thermador Freedom 18″ panel-ready freezer column (T18IF905SP), 8.6 cu ft, 17¾″ wide × 24″ deep × 83¾″ tall (cutout 18″ × 25″ × 84″).</li>
+<li>Both have white cabinet panels, with a 15″ cabinet over them. Their 24″ bodies plus panels stick out about 1″ to 2″ past the 23″ cabinet line.</li>
+<li>Two windows in the south wall, taken from your outside photo. Window 1 starts right where the freezer ends (74″ from the west wall) and is 44″ wide (74″ to 118″), so it sits over the round table. Window 2 is 40″ wide (176″ to 216″), with 58″ of brick between them and 22″ to the east wall. Same height as the street window: sill 36″ above the floor (table height), head 85″. Styled after your reference photos: double-hung with a meeting rail, white frame, a 4″ white casing on the room side (none on the west side of window 1, where the freezer is hard against it), a white stool inside, and a white sill that runs through the wall and juts out a little on the outside. Only the two windows by the counter (the street window and the first north window) have stone sills.</li>
+<li>Counter table: your Arhaus Saint Germain round counter table, 30″ across and 36″ high, a dark espresso stone top on a bronze trumpet pedestal, pulled in tight to the freezer (about 2″ off its east side) and 4″ off the south wall, with the two small 25″ stools side by side on its north (room) side, one tucked under the top and one pulled out and turned a bit, so the group stays under 40″ wide. They have padded leather seats, slightly splayed dark legs and a brass foot ring. The east stool would have hit the TV console, which is why both stools are on the north side now. The top finish is taken from your photo.</li>
+</ul>
+<h2>Second north window and TV</h2>
+<ul><li>Second north window at 176″ to 216″, lined up with south window 2. Same sill (34″) and head (about 82″) as the first north window, double-hung like the south windows, with a white sill, reveals and 4″ casing. It looks out over the stair opening. I picked the spot, so tell me if you want it elsewhere or a different width.</li>
+<li>TV: a 50″ set (about 43½″ × 25½″), wall-mounted flat on the south wall, centered at 147″ between the windows with its center 54″ above the floor. The brick between the window casings is about 50″ clear, so a 55″ set would fit only by about 1″ on each side.</li>
+<li>TV console: white, floating, 66″ wide × 16″ deep × 14″ tall, mounted flat to the south wall with its bottom 16″ off the floor. It runs 4″ past the east edge of window 1 and 4″ past the west edge of window 2 (114″ to 180″), below the 34″ sills, with three push-to-open fronts. Its height and depth are my guess from your reference photos.</li>
+<li>Coffee tables: two 15″ wood cubes with a white painted stripe, in front of the couch and nudged slightly out of line. Each is 17″ high, with 5″ of wood at the top and bottom and a 7″ white band, from your reference photo.</li></ul>
+<h2>East hall opening</h2>
+<ul id="hallSpec"><li>A 36″ wide opening in the east wall at the south end (z 106″ to 142″, running from the south wall), 80″ high, with a 3″ white casing on the room side. The brick above it needs a lintel. The red lines on your screenshot ran the full wall height, so say if you want it taller than 80″.</li></ul>
+<h2>Couch</h2>
+<ul id="couchSpec"></ul>
+<h2>Assumptions to confirm</h2>
+<ul class="small">
+<li>West is Park Avenue (the city's historic form puts the entry facade on the west). The top of your plan sketch is the west wall.</li>
+<li>238″ × 142″ are interior clear dimensions. Brick walls are drawn 12″ thick (your 10″ sill plus about 2″ outside the glass, a guess), flat roof with a parapet.</li>
+<li>7′8″ and 8′3″ are clear heights, 1′4″ is floor structure, so floor to floor is 9′0″.</li>
+<li>The north window is 38″ wide to match the sill, with its glass about 4′0″ tall (guessed) and near the outside face of the wall.</li>
+<li>The street window and door are scaled from your street photo against the 166″ outside width of the facade: window about 53″ wide starting 11½″ from the north corner, door frame about 34″ wide, placed so there is a 23″ space between it and the south wall (your measurement, the photo scale gave about 14″), swinging in, hinged on the south side. The window sill is at counter level (36″) and its head about 3″ above the door head (about 49″ tall). In the photo it looks about 62″ tall with the sill roughly 24″ above the porch, so one of those heights is off.</li>
+<li>South-wall windows: the start of window 1 is your guess (the freezer end). Widths and the gap are read off your outside photo by counting bricks and allowing for perspective, so they are good to a few inches. The photo makes both windows look taller than the street window, closer to 5′ than 49″. If so, the sill would drop to about 26″ and the table top would overlap the glass. The door and window past them in the photo are farther east and are not drawn.</li>
+<li>Site drops from the street to the rear, so the lower level opens to grade on the east. Slope is drawn as a straight line.</li>
+<li>Sink and cooktop depth positions are measured from the room edge of the counter in your sketch, with the wall behind the faucet.</li>
+</ul>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+var W=142, LX=238, T=12;
+var CLEN=118, WX0=77, WX1=115, SILL_Y=142;
+var SWIN=[[74,118],[176,216]]; // x from the west wall: window 1 starts where the freezer ends (73.85″)
+var NW2=[176,216]; // second north window, lined up with south window 2
+var HOZ0=106, HOH=188; // hall opening in the east wall: z 106 to 142 (36″ wide, at the south end), 80″ above the floor (y 188)
+var WZ0=11.6, WZ1=64.7, DZ0=84.9, DZ1=119, DHEAD=190, WHEAD=193;
+var SLAB_B=92, SLAB_T=108, CEIL=207, ROOF_T=219, PAR_T=237;
+var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var BG=dark?0x1d1c19:0xf6f4ee, EDGE=dark?0xd8d3c4:0x2e2a26;
+
+var wrap=document.getElementById('view');
+var renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setClearColor(BG,1);
+wrap.appendChild(renderer.domElement);
+renderer.domElement.style.touchAction='none';
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(35,1,5,6000);
+var controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.dampingFactor=0.12;
+controls.maxPolarAngle=Math.PI/2; controls.minDistance=40; controls.maxDistance=2200;
+scene.add(new THREE.AmbientLight(0xffffff,0.78));
+var sun=new THREE.DirectionalLight(0xffffff,0.6); sun.position.set(300,700,420); scene.add(sun);
+
+function lam(color,op){
+  var m=new THREE.MeshLambertMaterial({color:color});
+  if(op!==undefined&&op<1){m.transparent=true;m.opacity=op;}
+  return m;
+}
+var mats={
+  wall:lam(0xf4f2ec,0.14), slab:lam(0xcdc6b4,0.93), roof:lam(0x8f8a7c,0.92),
+  floor:lam(0xe6e1d4), ground:lam(0xcfc7b4,0.5), counter:lam(0x3f7479), top:lam(0xe2ded3),
+  dark:lam(0x2a2a2a), stair:lam(0xe0a63c), rail:lam(0x333333), guard:lam(0xd2563a,0.35),
+  door:lam(0x7a4a2a), glass:lam(0x9ccbe6,0.45), sill:lam(0xefeadc)
+};
+mats.wall.depthWrite=false;  mats.ground.depthWrite=false; mats.guard.depthWrite=false; mats.glass.depthWrite=false;
+var eDark=new THREE.LineBasicMaterial({color:dark?0xcfcabc:0x55504a,transparent:true,opacity:0.6});
+function po(m){
+  if(Array.isArray(m)){m.forEach(po);return;}
+  if(m&&!m.polygonOffset){m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=1;}
+}
+function rng(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
+function woodTex(){
+  var c=document.createElement('canvas'); c.width=512; c.height=256; var g=c.getContext('2d'), r=rng(31), i, j;
+  g.fillStyle='#74492a'; g.fillRect(0,0,512,256);
+  for(i=0;i<70;i++){
+    var y=r()*256, d=r()<0.5;
+    g.strokeStyle=d?'rgba(46,26,12,'+(0.15+r()*0.25)+')':'rgba(168,118,70,'+(0.12+r()*0.2)+')';
+    g.lineWidth=0.6+r()*2.4; g.beginPath(); g.moveTo(0,y);
+    for(j=1;j<=8;j++) g.lineTo(j*64,y+(r()-0.5)*10);
+    g.stroke();
+  }
+  var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(1/40,1/10); return t;
+}
+function stoneTex(){
+  var c=document.createElement('canvas'); c.width=1024; c.height=512; var g=c.getContext('2d'), r=rng(77), i, x, y, a, w, gr, warm;
+  g.fillStyle='#ebe3d1'; g.fillRect(0,0,1024,512);
+  for(i=0;i<46;i++){
+    x=r()*1024; y=r()*512; w=50+r()*170; warm=r()<0.5;
+    gr=g.createRadialGradient(x,y,0,x,y,w);
+    gr.addColorStop(0,warm?'rgba(205,184,148,'+(0.10+r()*0.10)+')':'rgba(255,252,244,'+(0.18+r()*0.15)+')');
+    gr.addColorStop(1,'rgba(235,227,209,0)');
+    g.fillStyle=gr; g.fillRect(x-w,y-w,2*w,2*w);
+  }
+  function vein(x0,y0,ang,len,wd,col,al){
+    var px=x0, py=y0, th=ang, st=len/60, k;
+    g.beginPath(); g.moveTo(px,py);
+    for(k=0;k<60;k++){th+=(r()-0.5)*0.35; px+=Math.cos(th)*st; py+=Math.sin(th)*st; g.lineTo(px,py);}
+    g.lineWidth=wd; g.strokeStyle='rgba('+col+','+al+')'; g.lineCap='round'; g.stroke();
+  }
+  for(i=0;i<9;i++){
+    x=r()*1024; y=r()*512; a=-0.5+r()*0.9; w=500+r()*500;
+    vein(x,y,a,w,14+r()*16,'196,176,140',0.06);
+    vein(x,y,a,w,2+r()*3.5,'160,140,108',0.30+r()*0.2);
+    vein(x,y,a,w,0.7,'112,98,80',0.35);
+  }
+  for(i=0;i<32;i++) vein(r()*1024,r()*512,-0.6+r()*1.2,150+r()*350,0.5+r()*0.8,'128,116,98',0.18+r()*0.14);
+  for(i=0;i<900;i++){
+    x=r()*1024; y=r()*512;
+    g.fillStyle=r()<0.5?'rgba(255,255,250,'+(0.10+r()*0.15)+')':'rgba(120,104,84,'+(0.06+r()*0.08)+')';
+    g.fillRect(x,y,1+r()*1.6,1+r()*1.6);
+  }
+  var t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+var STONE_T=stoneTex();
+function stoneMat(){var t=STONE_T.clone(); t.needsUpdate=true; return new THREE.MeshLambertMaterial({map:t,color:0xffffff});}
+mats.stone=stoneMat();
+mats.wallStone=stoneMat();
+mats.slate=lam(0x4b545a);
+mats.top=stoneMat(); mats.top.color.setHex(0xcdcdcd); mats.sill=mats.stone; // the counter top faces the sun and washes out, so it gets a slightly darker tint to match the veneer and sills
+mats.counter=lam(0xf7f5f0);
+mats.wallSE=lam(0xf4f2ec,0.14); mats.wallSE.depthWrite=false;
+
+function floorTex(){
+  var c=document.createElement('canvas'); c.width=512; c.height=256; var g=c.getContext('2d'), r=rng(53), p, i, k, y, x;
+  g.fillStyle='#1b1410'; g.fillRect(0,0,512,256);
+  for(p=0;p<6;p++){
+    y=p*42.67; x=0;
+    while(x<512){
+      var len=(p%2?150:220)+r()*140, ex=Math.min(512,x+len), tone=26+(r()*22|0);
+      g.fillStyle='rgb('+(tone+22)+','+(tone+8)+','+tone+')'; g.fillRect(x+1,y+1.2,ex-x-2,40.3);
+      for(i=0;i<9;i++){
+        g.strokeStyle='rgba('+(r()<0.5?'12,6,3':'96,66,42')+','+(0.18+r()*0.22)+')'; g.lineWidth=0.6+r()*1.4;
+        var gy=y+3+r()*37; g.beginPath(); g.moveTo(x+1,gy);
+        for(k=1;k<=5;k++) g.lineTo(x+1+(ex-x-2)*k/5,gy+(r()-0.5)*3);
+        g.stroke();
+      }
+      x=ex;
+    }
+  }
+  return new THREE.CanvasTexture(c);
+}
+var FLOOR_T=floorTex();
+function floorMat(dx,dz){
+  var t=FLOOR_T.clone(); t.needsUpdate=true; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(dx/72,dz/36);
+  return new THREE.MeshLambertMaterial({map:t,color:0xffffff});
+}
+function shapeWood(){
+  var t=FLOOR_T.clone(); t.needsUpdate=true; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(1/72,1/36);
+  return new THREE.MeshLambertMaterial({map:t,color:0xffffff});
+}
+mats.woodSide=lam(0x2e2018); mats.appl=lam(0xf3f4f6); mats.applDark=lam(0x2b3238); mats.applChrome=lam(0xb9bdc1); mats.applGlass=lam(0x4a5a66);
+function floorBox(g,x0,x1,y0,y1,z0,z1,side,edge){
+  return box(g,x0,x1,y0,y1,z0,z1,[side,side,floorMat(x1-x0,z1-z0),side,side,side],edge);
+}
+
+var eBrick=new THREE.LineBasicMaterial({color:dark?0xb4afa3:0x66615a});
+var eSill=new THREE.LineBasicMaterial({color:dark?0xe0dbcc:0x2e2a26});
+function rustTex(){
+  var c=document.createElement('canvas'); c.width=256; c.height=128; var g=c.getContext('2d'), r=rng(91), i, x, y, w, h;
+  g.fillStyle='#5d4b40'; g.fillRect(0,0,256,128);
+  for(i=0;i<160;i++){
+    x=r()*256; y=r()*128; w=6+r()*34; h=4+r()*20;
+    x=r(); g.fillStyle=(x<0.35?'rgba(150,88,48,':x<0.7?'rgba(112,110,106,':'rgba(34,30,28,')+(0.18+r()*0.3)+')'; x=r()*256;
+    g.fillRect(x,y,w,h);
+  }
+  for(i=0;i<40;i++){
+    x=r()*256; y=r()*70; g.fillStyle='rgba(104,70,48,'+(0.15+r()*0.2)+')'; g.fillRect(x,y,1+r()*2,20+r()*50);
+  }
+  for(i=0;i<260;i++){ g.fillStyle='rgba(190,140,100,'+(0.08+r()*0.15)+')'; g.fillRect(r()*256,r()*128,1+r()*1.5,1+r()*1.5); }
+  return new THREE.CanvasTexture(c);
+}
+mats.rust=new THREE.MeshLambertMaterial({map:rustTex(),color:0xffffff});
+var eStair=new THREE.LineBasicMaterial({color:0x6a4a10});
+var eGuard=new THREE.LineBasicMaterial({color:0xc0391b});
+mats.hr=new THREE.MeshBasicMaterial({color:0xe5322d,transparent:true,opacity:0.3,side:THREE.DoubleSide,depthWrite:false});
+var hrLine=new THREE.LineBasicMaterial({color:0xe5322d});
+
+function box(g,x0,x1,y0,y1,z0,z1,mat,edge){
+  var geo=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
+  po(mat);
+  var m=new THREE.Mesh(geo,mat);
+  m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+  g.add(m);
+  if(edge&&Math.min(x1-x0,y1-y0,z1-z0)>=1.1){
+    var e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edge);
+    e.position.copy(m.position); g.add(e);
+  }
+  return m;
+}
+function prism(g,pts,z0,z1,mat,edge){
+  var s=new THREE.Shape(); s.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++) s.lineTo(pts[i][0],pts[i][1]);
+  var geo=new THREE.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:false});
+  var m=new THREE.Mesh(geo,mat); m.position.z=z0; g.add(m);
+  if(edge){var e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),edge); e.position.z=z0; g.add(e);}
+}
+function hprism(g,pts,y0,y1,mat,edge){
+  var s=new THREE.Shape(); s.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++) s.lineTo(pts[i][0],pts[i][1]);
+  var geo=new THREE.ExtrudeGeometry(s,{depth:y1-y0,bevelEnabled:false});
+  geo.rotateX(Math.PI/2);
+  var m=new THREE.Mesh(geo,mat); m.position.y=y1; g.add(m);
+  if(edge){var e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),edge); e.position.y=y1; g.add(e);}
+}
+function rbox(g,x0,x1,y0,y1,z0,z1,r,mat,bev){
+  var w=x1-x0, d=z1-z0, h=y1-y0;
+  bev=bev===undefined?Math.min(r,h/2-0.01):bev;
+  var rr=Math.max(0.01,Math.min(r,w/2-bev-0.01,d/2-bev-0.01)), ix0=bev, ix1=w-bev, iz0=bev, iz1=d-bev, s=new THREE.Shape();
+  s.moveTo(ix0+rr,iz0); s.lineTo(ix1-rr,iz0); s.quadraticCurveTo(ix1,iz0,ix1,iz0+rr);
+  s.lineTo(ix1,iz1-rr); s.quadraticCurveTo(ix1,iz1,ix1-rr,iz1);
+  s.lineTo(ix0+rr,iz1); s.quadraticCurveTo(ix0,iz1,ix0,iz1-rr);
+  s.lineTo(ix0,iz0+rr); s.quadraticCurveTo(ix0,iz0,ix0+rr,iz0);
+  var geo=new THREE.ExtrudeGeometry(s,{depth:Math.max(0.01,h-2*bev),bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:6});
+  geo.rotateX(Math.PI/2);
+  po(mat);
+  var m=new THREE.Mesh(geo,mat); m.position.set(x0,y1-bev,z0); g.add(m); return m;
+}
+function clear(g){
+  while(g.children.length){
+    var c=g.children[0]; g.remove(c);
+    if(c.geometry)c.geometry.dispose();
+    if(c.material&&c.material.map)c.material.map.dispose();
+    if(Array.isArray(c.material))c.material.forEach(function(m){if(m.map){m.map.dispose();m.dispose();}});
+    if(c.material&&c.material.isSpriteMaterial)c.material.dispose();
+  }
+}
+
+var lowerG=new THREE.Group(), topG=new THREE.Group(), roofG=new THREE.Group(), groundG=new THREE.Group(), dimG=new THREE.Group(), hrG=new THREE.Group();
+var lowerStatic=new THREE.Group(), lowerDyn=new THREE.Group(), topStatic=new THREE.Group(), topDyn=new THREE.Group();
+lowerG.add(lowerStatic,lowerDyn); topG.add(topStatic,topDyn);
+scene.add(lowerG,topG,roofG,groundG,dimG,hrG);
+
+function walls(g,y0,y1,openings){
+  var m=mats.wall,e=null; // no per-piece outlines: they drew seam lines above and below every window
+  if(!openings){box(g,LX,LX+T,y0,y1,-T,W+T,mats.wallSE,e);box(g,0,LX,y0,y1,W,W+T,mats.wallSE,e);}
+  else{
+    box(g,LX,LX+T,y0,y1,-T,HOZ0,mats.wallSE,e);
+    box(g,LX,LX+T,HOH,y1,HOZ0,W,mats.wallSE,e);
+    box(g,LX,LX+T,y0,y1,W,W+T,mats.wallSE,e);
+    var sx=0;
+    SWIN.forEach(function(s){
+      box(g,sx,s[0],y0,y1,W,W+T,mats.wallSE,e);
+      box(g,s[0],s[1],y0,142.5,W,W+T,mats.wallSE,e);
+      box(g,s[0],s[1],WHEAD,y1,W,W+T,mats.wallSE,e);
+      sx=s[1];
+    });
+    box(g,sx,LX,y0,y1,W,W+T,mats.wallSE,e);
+  }
+  if(!openings){box(g,0,LX,y0,y1,-T,0,m,e);box(g,-T,0,y0,y1,-T,W+T,m,e);return;}
+  box(g,0,WX0,y0,y1,-T,0,m,e);
+  box(g,WX0,WX1,y0,SILL_Y-1.5,-T,0,m,e);
+  box(g,WX0,WX1,190,y1,-T,0,m,e);
+  box(g,WX1,NW2[0],y0,y1,-T,0,m,e);
+  box(g,NW2[0],NW2[1],y0,SILL_Y-1.5,-T,0,m,e);
+  box(g,NW2[0],NW2[1],190,y1,-T,0,m,e);
+  box(g,NW2[1],LX,y0,y1,-T,0,m,e);
+  var a=-T,b=0;
+  box(g,a,b,y0,y1,-T,WZ0,m,e);
+  box(g,a,b,y0,142.5,WZ0,WZ1,m,e);
+  box(g,a,b,WHEAD,y1,WZ0,WZ1,m,e);
+  box(g,a,b,y0,y1,WZ1,DZ0,m,e);
+  box(g,a,b,DHEAD,y1,DZ0,DZ1,m,e);
+  box(g,a,b,y0,y1,DZ1,W+T,m,e);
+}
+walls(lowerStatic,0,SLAB_T,false);
+box(lowerStatic,0,LX,-4,0,0,W,mats.slate,eDark);
+walls(topStatic,SLAB_T,CEIL,true);
+// sharper wall corners: dark vertical lines at the four inside and four outside corners, plus floor and ceiling lines around the room
+(function(){
+  var eCorner=new THREE.LineBasicMaterial({color:dark?0x9a958a:0x3a362f});
+  function seg(g,pts){g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);})),eCorner));}
+  function vert(g,x,z,y0,y1){seg(g,[[x,y0,z],[x,y1,z]]);}
+  function loop(g,y){seg(g,[[0,y,0],[LX,y,0],[LX,y,0],[LX,y,W],[LX,y,W],[0,y,W],[0,y,W],[0,y,0]]);}
+  [[0,0],[LX,0],[0,W],[LX,W]].forEach(function(c){vert(topStatic,c[0],c[1],SLAB_T,CEIL);vert(lowerStatic,c[0],c[1],0,SLAB_T);});
+  [[-T,-T],[LX+T,-T],[-T,W+T],[LX+T,W+T]].forEach(function(c){vert(topStatic,c[0],c[1],SLAB_T,CEIL);vert(lowerStatic,c[0],c[1],0,SLAB_T);});
+  loop(topStatic,SLAB_T+0.1); loop(topStatic,CEIL-0.1); loop(lowerStatic,0.1);
+  // outline the wall tops and the outside base instead
+  function rect(g,x0,x1,z0,z1,y){
+    var p=[[x0,y,z0],[x1,y,z0],[x1,y,z0],[x1,y,z1],[x1,y,z1],[x0,y,z1],[x0,y,z1],[x0,y,z0]];
+    g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p.map(function(q){return new THREE.Vector3(q[0],q[1],q[2]);})),eBrick));
+  }
+  rect(topStatic,-T,LX+T,-T,W+T,CEIL); rect(topStatic,0,LX,0,W,CEIL);
+  rect(lowerStatic,-T,LX+T,-T,W+T,SLAB_T); rect(lowerStatic,-T,LX+T,-T,W+T,0);
+})();
+mats.white=lam(0xf1efe8);
+box(topStatic,-5,-3,SLAB_T,188,DZ0+1.7,DZ1-2.4,mats.white,eDark);
+box(topStatic,-5.6,-2.4,150,180,DZ0+6.7,DZ1-7.4,mats.glass,eDark);
+box(topStatic,-12,-10.5,SLAB_T,DHEAD,DZ0,DZ0+1.7,mats.white,null);
+box(topStatic,-12,-10.5,SLAB_T,DHEAD,DZ1-2.4,DZ1,mats.white,null);
+box(topStatic,-12,-10.5,188,DHEAD,DZ0+1.7,DZ1-2.4,mats.white,null);
+box(topStatic,-T,0,142.5,144,WZ0,WZ1,mats.sill,eSill);
+box(topStatic,-11,-10,144,WHEAD,WZ0+3,WZ1-3,mats.glass,eDark);
+box(topStatic,-12,-10.5,144,WHEAD,WZ0,WZ0+3,mats.white,null);
+box(topStatic,-12,-10.5,144,WHEAD,WZ1-3,WZ1,mats.white,null);
+box(topStatic,-12,-10.5,WHEAD-3,WHEAD,WZ0+3,WZ1-3,mats.white,null);
+box(topStatic,-12,-10.5,144,147,WZ0+3,WZ1-3,mats.white,null);
+(function(){
+  var mid=(144+WHEAD)/2, zi0=WZ0+3, zi1=WZ1-3, top=WHEAD-3;
+  box(topStatic,-11.6,-10.4,mid-0.8,mid+0.8,zi0,zi1,mats.white,null);
+  [1/3,2/3].forEach(function(f){var z=zi0+(zi1-zi0)*f; box(topStatic,-11.6,-10.4,mid,top,z-0.5,z+0.5,mats.white,null);});
+  var ym=(mid+top)/2; box(topStatic,-11.6,-10.4,ym-0.5,ym+0.5,zi0,zi1,mats.white,null);
+})();
+box(topStatic,WX0,WX1,SILL_Y,190,-11,-10,mats.glass,eDark);
+box(topStatic,WX0,WX1,SILL_Y-1.5,SILL_Y,-T,0,mats.sill,eSill);
+// north wall: 1½″ stone veneer on the room side, with stone reveals and casing around the window
+(function(){
+  var v=mats.wallStone, e=null;
+  var q=0.08, y0=SLAB_T+q, y1=CEIL-q; // veneer sits just proud of the wall face and inset from its edges, so the two never share a plane
+  box(topStatic,q,WX0-q,y0,y1,-1.5,0.1,v,e);
+  box(topStatic,WX0,WX1,y0,SILL_Y-1.5,-1.5,0.1,v,e);
+  box(topStatic,WX0,WX1,190+q,y1,-1.5,0.1,v,e);
+  box(topStatic,WX1+q,CLEN,y0,y1,-1.5,0.1,v,e);
+  box(topStatic,WX0,WX0+1,SILL_Y,190,-10,0,mats.stone,e);
+  box(topStatic,WX1-1,WX1,SILL_Y,190,-10,0,mats.stone,e);
+  box(topStatic,WX0,WX1,189,190,-10,0,mats.stone,e);
+  box(topStatic,WX0-3,WX0,SILL_Y,WHEAD,0,1.5,mats.stone,eSill);
+  box(topStatic,WX1,WX1+3,SILL_Y,WHEAD,0,1.5,mats.stone,eSill);
+  box(topStatic,WX0-3,WX1+3,190,WHEAD,0,1.5,mats.stone,eSill);
+  box(topStatic,WX0-3.8,WX1+3.8,WHEAD,WHEAD+1.5,0,2.2,mats.stone,eSill);
+  // west window: stone casing on the room side
+  box(topStatic,0,1.5,144,WHEAD+3.5,WZ0-3.5,WZ0,mats.white,eSill);
+  box(topStatic,0,1.5,144,WHEAD+3.5,WZ1,WZ1+3.5,mats.white,eSill);
+  box(topStatic,0,1.5,WHEAD,WHEAD+3.5,WZ0,WZ1,mats.white,eSill);
+  box(topStatic,0,2.2,WHEAD+3.5,WHEAD+5,WZ0-4.5,WZ1+4.5,mats.white,eSill);
+})();
+// south wall windows (two, matching the street window height)
+(function(){
+  var e=null;
+  SWIN.forEach(function(s,i){
+    var x0=s[0], x1=s[1], fw=2.5, zo=W+T, zg0=W+10, zg1=W+11;
+    // stone sill through the wall
+    box(topStatic,x0,x1,142.5,144,W,zo,mats.white,eSill);
+    box(topStatic,x0-1.5,x1+1.5,141.5,144,zo,zo+2,mats.white,eSill); // sill ledge projecting outside, as in the photo
+    // glass near the outside face
+    box(topStatic,x0+fw,x1-fw,144,WHEAD-fw,zg0,zg1,mats.glass,eDark);
+    // white frame on the outside face
+    box(topStatic,x0,x0+fw,144,WHEAD,zo-1.5,zo,mats.white,e);
+    box(topStatic,x1-fw,x1,144,WHEAD,zo-1.5,zo,mats.white,e);
+    box(topStatic,x0+fw,x1-fw,WHEAD-fw,WHEAD,zo-1.5,zo,mats.white,e);
+    box(topStatic,x0+fw,x1-fw,144,147,zo-1.5,zo,mats.white,e);
+    // double-hung (reference photos): a meeting rail between the two sashes, no centre mullion
+    var ym=(144+WHEAD)/2, cs=4;
+    box(topStatic,x0+fw,x1-fw,ym-1,ym+1,zo-1.6,zo-0.2,mats.white,e);
+    box(topStatic,x0+fw,x1-fw,ym-1,ym+1,zg0-0.4,zg1+0.4,mats.white,e);
+    // room side: 4″ casing (none on the west side of the first window, the freezer is hard against it), stone stool
+    if(i>0)box(topStatic,x0-cs,x0,144,WHEAD+cs,W-1.5,W,mats.white,eSill);
+    box(topStatic,x1,x1+cs,144,WHEAD+cs,W-1.5,W,mats.white,eSill);
+    box(topStatic,i>0?x0-cs:x0,x1+cs,WHEAD,WHEAD+cs,W-1.5,W,mats.white,eSill);
+    box(topStatic,i>0?x0-cs-1:x0,x1+cs+1,WHEAD+cs,WHEAD+cs+1.5,W-2.2,W,mats.white,eSill);
+    box(topStatic,i>0?x0-cs:x0,x1+cs,144,145.5,W-1.5,W,mats.white,eSill);
+  });
+})();
+// second north window: double-hung to match the south windows, stone sill and reveals, 4″ white casing on the room side
+(function(){
+  var x0=NW2[0], x1=NW2[1], fw=2.5, cs=4, e=null, ym=(SILL_Y+190)/2;
+  box(topStatic,x0,x1,SILL_Y-1.5,SILL_Y,-T,0,mats.white,eSill);
+  box(topStatic,x0+fw,x1-fw,SILL_Y,190-fw,-11,-10,mats.glass,e);
+  box(topStatic,x0,x0+1,SILL_Y,190,-10,0,mats.white,e);
+  box(topStatic,x1-1,x1,SILL_Y,190,-10,0,mats.white,e);
+  box(topStatic,x0,x1,189,190,-10,0,mats.white,e);
+  box(topStatic,x0,x0+fw,SILL_Y,190,-12,-10.5,mats.white,null);
+  box(topStatic,x1-fw,x1,SILL_Y,190,-12,-10.5,mats.white,null);
+  box(topStatic,x0+fw,x1-fw,190-fw,190,-12,-10.5,mats.white,null);
+  box(topStatic,x0+fw,x1-fw,SILL_Y,SILL_Y+3,-12,-10.5,mats.white,null);
+  box(topStatic,x0+fw,x1-fw,ym-1,ym+1,-11.6,-10.4,mats.white,null);
+  box(topStatic,x0-cs,x0,SILL_Y,190+cs,0,1.5,mats.white,eSill);
+  box(topStatic,x1,x1+cs,SILL_Y,190+cs,0,1.5,mats.white,eSill);
+  box(topStatic,x0-cs,x1+cs,190,190+cs,0,1.5,mats.white,eSill);
+  box(topStatic,x0-cs-1,x1+cs+1,190+cs,190+cs+1.5,0,2.2,mats.white,eSill);
+  box(topStatic,x0-cs,x1+cs,SILL_Y,SILL_Y+1.5,0,1.5,mats.white,e);
+})();
+// 50″ wall-mounted TV on the south wall, centred between the two south windows
+(function(){
+  var cx=(SWIN[0][1]+SWIN[1][0])/2, w=43.6, h=25.4, cy=SLAB_T+54, g=topStatic;
+  var bez=lam(0x14161a), scr=lam(0x20262d);
+  box(g,cx-w/2,cx+w/2,cy-h/2,cy+h/2,W-1.4,W-0.2,bez,null);
+  box(g,cx-w/2+0.5,cx+w/2-0.5,cy-h/2+0.5,cy+h/2-0.5,W-1.5,W-1.4,scr,null);
+})();
+// floating white TV console, 4″ past the east edge of window 1 and the west edge of window 2
+(function(){
+  var x0=SWIN[0][1]-4, x1=SWIN[1][0]+4, y0=SLAB_T+16, y1=SLAB_T+30, z0=W-16, g=topStatic, n=3, i, xa, xb;
+  box(g,x0,x1,y0,y1,z0+0.6,W,mats.counter,eDark);
+  for(i=0;i<n;i++){
+    xa=x0+(x1-x0)*i/n+0.2; xb=x0+(x1-x0)*(i+1)/n-0.2;
+    box(g,xa,xb,y0+0.4,y1-0.4,z0,z0+0.6,mats.counter,eDark);
+  }
+})();
+// two wood cube coffee tables with a white stripe (reference photo), in front of the couch
+(function(){
+  var g=topStatic, wood=lam(0xc8995a), wh=mats.white;
+  [[148,91,0.1],[172,94,-0.18]].forEach(function(p){
+    var s=7.5, gp=new THREE.Group(); gp.position.set(p[0],SLAB_T,p[1]); gp.rotation.y=p[2]; g.add(gp);
+    box(gp,-s,s,0,5,-s,s,wood,eDark);
+    box(gp,-s+0.2,s-0.2,5,12,-s+0.2,s-0.2,wh,eDark);
+    box(gp,-s,s,12,17,-s,s,wood,eDark);
+  });
+})();
+// hall opening in the east wall: 3″ white casing on the room side
+(function(){
+  var j=3, x0=LX-0.8;
+  box(topStatic,x0,LX,SLAB_T,HOH+j,HOZ0-j,HOZ0,mats.white,null);
+  box(topStatic,x0,LX,HOH,HOH+j,HOZ0,W,mats.white,null);
+})();
+mats.cab=lam(0xf7f5f0);
+(function(){
+  var cx0=32+3, cx1=WX0-3, cy0=SLAB_T+36, h3=(CEIL-cy0)/3, xm=(cx0+cx1)/2, t, y;
+  for(t=0;t<3;t++){
+    y=cy0+t*h3;
+    box(topStatic,cx0,xm-0.3,y,y+h3,0,10,mats.cab,eDark);
+    box(topStatic,xm+0.3,cx1,y,y+h3,0,10,mats.cab,eDark);
+  }
+  mats.shelf=new THREE.MeshLambertMaterial({map:woodTex(),color:0xffffff});
+  var sx0=2, sx1=cx0, xr=14, n=16;
+  function shelfPts(seed){
+    var pts=[[sx0,0],[sx1,0],[sx1,10]], j, k, a, w, rr;
+    for(j=1;j<=10;j++){
+      w=0.5+0.5*Math.sin(j*1.9+seed)*Math.cos(j*0.7+seed*0.3);
+      pts.push([sx1-(sx1-xr)*j/10, j===10?10:10-0.9*w]);
+    }
+    for(k=1;k<=n;k++){
+      a=k/n*Math.PI/2; rr=k===n?1:1-0.05*(0.5+0.5*Math.sin(k*2.3+seed));
+      pts.push([xr-(xr-sx0)*Math.sin(a)*rr,10*Math.cos(a)*rr]);
+    }
+    return pts;
+  }
+  [20,32,44].forEach(function(off,idx){
+    var pts=shelfPts(1.7+idx*2.9), y1=cy0+off+2;
+    hprism(topStatic,pts,cy0+off,y1,mats.shelf,null);
+    var lp=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(function(p){return new THREE.Vector3(p[0],y1+0.05,p[1]);})),eDark);
+    topStatic.add(lp);
+  });
+})();
+
+// south wall run, 23″ deep: coat/vacuum/mop closet, pantry, Thermador column fridge at the east end
+(function(){
+  var F=SLAB_T, z0=W-23, z1=W, g=topStatic, wh=mats.counter;
+  if(!mats.steel) mats.steel=lam(0xb9bdc1);
+  var door=function(x0,x1,y0,y1,hx,hy,hl){
+    box(g,x0+0.2,x1-0.2,y0,y1,z0-0.8,z0,wh,eDark);
+    box(g,hx-0.35,hx+0.35,hy,hy+hl,z0-1.7,z0-0.8,mats.dark,null);
+  };
+  // closet 20″ + pantry 12″ = 32″, the reach of the open entry door, so the fridge and freezer clear the swing
+  box(g,0,20,F,CEIL,z0,z1,wh,eDark);
+  door(0,10,F+3,CEIL-1,9,F+48,12); door(10,20,F+3,CEIL-1,11,F+48,12);
+  box(g,20,32,F,CEIL,z0,z1,wh,eDark);
+  door(20,32,F+3,F+58,30,F+30,10); door(20,32,F+59,CEIL-1,30,F+75,10);
+  // Thermador Freedom 24″ panel-ready refrigerator column, then the 18″ panel-ready freezer column, cabinet panels on both doors
+  var fh=83.75, fz0=W-24;
+  var col=function(x0,x1,hx){
+    box(g,x0,x1,F,F+fh,fz0,z1,mats.steel,eDark);
+    box(g,x0,x1,F,F+1,fz0-0.4,fz0,mats.dark,null);
+    box(g,x0+0.1,x1-0.1,F+1,F+fh,fz0-0.8,fz0,wh,eDark);
+    box(g,hx-0.4,hx+0.4,F+34,F+58,fz0-2,fz0-0.8,mats.dark,null);
+  };
+  col(32.1,55.9,53.2);     // fridge, 23¾″ wide, handle toward the freezer
+  col(56.1,73.85,58.8);    // freezer, 17¾″ wide, handle toward the fridge
+  box(g,32,74,F+fh,CEIL,z0,z1,wh,eDark);
+  door(32,53,F+fh+1,CEIL-1,51,F+fh+3.5,7); door(53,74,F+fh+1,CEIL-1,55,F+fh+3.5,7);
+})();
+
+// round counter table (Arhaus Saint Germain, 30″ diameter, 36″ high, espresso stone top, bronze pedestal) near the south wall, east of the freezer, with a small stool on each side
+(function(){
+  var F=SLAB_T, g=topStatic;
+  var stoneM=lam(0x4a3f38), bronzeM=lam(0x6b5a45), seatM=lam(0x6b4a38), legM=lam(0x3b2a22), brassM=lam(0xb08d4e);
+  var cx=91, cz=123, R=15, th=36;
+  var top=new THREE.Mesh(new THREE.CylinderGeometry(R,R,1.6,48),stoneM); top.position.set(cx,F+th-0.8,cz); g.add(top);
+  var rim=new THREE.Mesh(new THREE.CylinderGeometry(R+0.15,R+0.15,0.5,48),bronzeM); rim.position.set(cx,F+th-1.35,cz); g.add(rim);
+  var prof=[[9.6,0],[9.6,0.9],[8.4,1.4],[6.2,2.2],[4,3.4],[2.6,5.5],[1.9,9],[1.6,14],[1.7,19],[2.2,24],[3.3,28],[4.8,31.2],[6.4,33.6],[0.01,34.4]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
+  var base=new THREE.Mesh(new THREE.LatheGeometry(prof,40),bronzeM); base.position.set(cx,F,cz); g.add(base);
+  var cushM=lam(0x8a6244);
+  function stool(x,z,yaw){
+    var s=new THREE.Group(); s.position.set(x,F,z); s.rotation.y=yaw; g.add(s);
+    var b=new THREE.Mesh(new THREE.CylinderGeometry(7.6,7.6,1.2,28),legM); b.position.y=23.9; s.add(b);
+    var c1=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,1.7,28),seatM); c1.position.y=25.35; s.add(c1);
+    var c2=new THREE.Mesh(new THREE.CylinderGeometry(6.4,7.3,0.9,28),cushM); c2.position.y=26.65; s.add(c2);
+    [0.785,2.356,3.927,5.498].forEach(function(a){
+      var ca=Math.cos(a), sa=Math.sin(a), lo=new THREE.Vector3(7.2*ca,0,7.2*sa), hi=new THREE.Vector3(4.7*ca,23.6,4.7*sa);
+      var d=hi.clone().sub(lo), L=d.length(), lg=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.5,L,8),legM);
+      lg.position.set((lo.x+hi.x)/2,(lo.y+hi.y)/2,(lo.z+hi.z)/2);
+      lg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+      s.add(lg);
+    });
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(6.0,0.35,6,28),brassM); ring.rotation.x=Math.PI/2; ring.position.y=11; s.add(ring);
+  }
+  stool(80,106,0.5); stool(105,100.5,-0.9);
+})();
+(function(){
+  var pts=[],i,a;
+  for(i=0;i<=24;i++){a=i/24*Math.PI/2;pts.push(new THREE.Vector3(32*Math.sin(a),SLAB_T+0.4,(DZ1-1.4)-32*Math.cos(a)));}
+  var arc=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:EDGE,dashSize:3,gapSize:3}));
+  arc.computeLineDistances(); topStatic.add(arc);
+  var leaf=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,SLAB_T+0.4,DZ1-1.4),new THREE.Vector3(32,SLAB_T+0.4,DZ1-1.4)]),new THREE.LineBasicMaterial({color:EDGE}));
+  topStatic.add(leaf);
+})();
+box(roofG,-T,LX+T,CEIL,ROOF_T,-T,W+T,mats.roof,eDark);
+box(roofG,-T,0,ROOF_T,PAR_T,-T,W+T,mats.wall,eBrick);
+box(roofG,LX,LX+T,ROOF_T,PAR_T,-T,W+T,mats.wallSE,eBrick);
+box(roofG,0,LX,ROOF_T,PAR_T,-T,0,mats.wall,eBrick);
+box(roofG,0,LX,ROOF_T,PAR_T,W,W+T,mats.wallSE,eBrick);
+roofG.visible=false;
+
+(function(){
+  var s=new THREE.Shape();
+  s.moveTo(-160,-40); s.lineTo(-160,SLAB_T); s.lineTo(-T,SLAB_T); s.lineTo(LX+T,0); s.lineTo(340,0); s.lineTo(340,-40); s.lineTo(-160,-40);
+  var d=121;
+  var gn=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),mats.ground);
+  gn.position.z=-T-d; groundG.add(gn);
+  var gs=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),mats.ground);
+  gs.position.z=W+T; groundG.add(gs);
+  box(groundG,-160,-T,-40,SLAB_T,-T,W+T,mats.ground,null);
+  box(groundG,LX+T,340,-40,0,-T,W+T,mats.ground,null);
+})();
+
+function layout(side){
+  var wind=state.type==='winder'; if(wind) side='north';
+  var R=108/14, TR=state.code==='utah'?9:10, WID=36, LAND=36, NS=wind?10:13, RUN=NS*TR, HR=80;
+  var xb=LX-LAND-RUN, o0=xb+TR, o1=xb+RUN, m=R/TR;
+  var xA=xb+(SLAB_B-(R+HR))/m, xB=xb+(SLAB_T-(R+HR))/m;
+  var diag=state.cut==='diag';
+  var z0=side==='north'?0:W-WID;
+  return {wind:wind,NS:NS,side:side,R:R,TR:TR,RUN:RUN,WID:WID,LAND:LAND,HR:HR,m:m,xb:xb,o0:o0,o1:o1,xA:xA,xB:xB,diag:diag,z0:z0,z1:z0+WID,cl:(side==='north'&&!diag)?Math.min(CLEN,o0-2):CLEN};
+}
+
+function sprite(text,x,y,z){
+  var c=document.createElement('canvas'); c.width=448; c.height=72;
+  var g=c.getContext('2d');
+  g.font='500 34px system-ui,-apple-system,Segoe UI,sans-serif';
+  var tw=Math.min(g.measureText(text).width+30,444), x0=(448-tw)/2, r=14;
+  g.fillStyle=dark?'rgba(29,28,25,0.9)':'rgba(255,255,255,0.92)';
+  g.beginPath(); g.moveTo(x0+r,6); g.arcTo(x0+tw,6,x0+tw,66,r); g.arcTo(x0+tw,66,x0,66,r); g.arcTo(x0,66,x0,6,r); g.arcTo(x0,6,x0+tw,6,r); g.closePath(); g.fill();
+  g.fillStyle=dark?'#f3b79d':'#a32d0f'; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(text,224,37);
+  var tex=new THREE.CanvasTexture(c);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));
+  sp.scale.set(c.width*0.36,c.height*0.36,1); sp.position.set(x,y,z); sp.renderOrder=20;
+  return sp;
+}
+var dimMat=new THREE.LineBasicMaterial({color:0xd0451b,depthTest:false,transparent:true});
+function dim(a,b,text){
+  var p=new THREE.Vector3(a[0],a[1],a[2]), q=new THREE.Vector3(b[0],b[1],b[2]);
+  var l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([p,q]),dimMat); l.renderOrder=19; dimG.add(l);
+  var dir=q.clone().sub(p).normalize(), perp=dir.clone().cross(new THREE.Vector3(0,1,0));
+  if(perp.length()<0.1)perp=new THREE.Vector3(1,0,0);
+  perp.normalize().multiplyScalar(4);
+  [p,q].forEach(function(e){
+    var t=new THREE.Line(new THREE.BufferGeometry().setFromPoints([e.clone().sub(perp),e.clone().add(perp)]),dimMat); t.renderOrder=19; dimG.add(t);
+  });
+  var m=p.clone().add(q).multiplyScalar(0.5);
+  dimG.add(sprite(text,m.x,m.y+8,m.z));
+}
+
+var state={level:'both',walls:'solid',seGhost:true,roof:false,ground:true,dims:false,stair:'north',view:'iso',code:'utah',cut:'flat',hr:false,type:'winder'};
+
+function buildDynamic(){
+  clear(lowerDyn); clear(topDyn); clear(dimG); clear(hrG);
+  var L=layout(state.stair), north=L.side==='north';
+  var R=L.R,TR=L.TR,xb=L.xb,z0=L.z0,z1=L.z1,diag=L.diag,xA=L.xA,xB=L.xB,cl=L.cl;
+  function yh(x){return R+L.HR+L.m*(x-xb);}
+  function yn(x){return R+L.m*(x-xb);}
+  var nz0=north?L.WID:0, nz1=north?W:W-L.WID;
+  if(diag){
+    floorBox(topDyn,0,xA,SLAB_B,SLAB_T,0,W,mats.slab,eDark);
+    prism(topDyn,[[xA,SLAB_B],[xB,SLAB_T],[xA,SLAB_T]],z0,z1,mats.slab,eDark);
+    floorBox(topDyn,xA,L.wind?LX:L.o1,SLAB_B,SLAB_T,nz0,nz1,mats.slab,eDark);
+  }else{
+    floorBox(topDyn,0,L.o0,SLAB_B,SLAB_T,0,W,mats.slab,eDark);
+    floorBox(topDyn,L.o0,L.wind?LX:L.o1,SLAB_B,SLAB_T,nz0,nz1,mats.slab,eDark);
+  }
+  if(!L.wind) floorBox(topDyn,L.o1,LX,SLAB_B,SLAB_T,0,W,mats.slab,eDark);
+  var zs=north?z1:z0;
+  var ox=diag?xB:L.o0;
+  var gx0=(diag&&north)?Math.max(cl,xB):Math.min(ox,cl), gt=5/32;
+  box(topDyn,gx0,L.o1,SLAB_T,SLAB_T+36,zs+1-gt,zs+1+gt,mats.rust,null);
+  var i;
+  var ws=mats.woodSide;
+  for(i=1;i<=L.NS;i++){
+    var tx0=xb+(i-1)*TR, tx1=xb+i*TR;
+    floorBox(lowerDyn,tx0,tx1,i*R-1.5,i*R,z0,z1,ws,eStair);          // dark wood tread
+    box(lowerDyn,tx0,tx0+0.75,(i-1)*R,i*R-1.5,z0,z1,mats.counter,eStair);      // white riser
+  }
+  // closet under the flight: white stepped doors where it is low, then a washer and dryer
+  var fz0=north?z1-0.8:z0, fz1=north?z1:z0+0.8, az0=north?z1-24:z0+0.3, az1=north?z1-0.3:z0+24;
+  var sb=function(k){return k*R-1.5;};
+  [[1,2],[3,4]].forEach(function(pr){
+    var a=xb+(pr[0]-1)*TR, b=xb+pr[1]*TR;
+    prism(lowerDyn,[[a,0],[b,0],[b,sb(pr[1])],[a+TR,sb(pr[1])],[a+TR,sb(pr[0])],[a,sb(pr[0])]],fz0,fz1,mats.counter,eDark);
+    var hx=b-2, hy=(pr[0]===1)?8:18;
+    box(lowerDyn,hx-0.35,hx+0.35,hy,hy+6,fz1,fz1+0.8,mats.rail,null);
+  });
+  var wx0=xb+4*TR+2;
+  [[wx0,'Washer'],[wx0+24,'Dryer']].forEach(function(u,ui){
+    var ux=u[0], uc=ux+12, uzc=north?az1:az0;
+    if(ux+24>xb+L.NS*TR) return;
+    box(lowerDyn,ux+0.3,ux+23.7,0,34,az0,az1,mats.appl,eDark);
+    box(lowerDyn,ux+0.3,ux+23.7,28.5,34,north?az1:az0-0.4,north?az1+0.4:az0,mats.applDark,null);
+    var rg=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.8,28),mats.applChrome); rg.rotation.x=Math.PI/2; rg.position.set(uc,14,north?az1+0.2:az0-0.2); lowerDyn.add(rg);
+    var gl=new THREE.Mesh(new THREE.CylinderGeometry(6,6,0.9,28),mats.applGlass); gl.rotation.x=Math.PI/2; gl.position.set(uc,14,north?az1+0.3:az0-0.3); lowerDyn.add(gl);
+    dimG.add(sprite(u[1],uc,40,north?az1+4:az0-4));
+  });
+  var wend=wx0+48;
+  if(wend<xb+L.NS*TR&&xb+L.NS*TR-wend<8) box(lowerDyn,wend,xb+L.NS*TR,0,34,az0,az1,mats.counter,eDark);
+  for(i=5;i<=L.NS;i++){
+    var fx0=xb+(i-1)*TR, fx1=xb+i*TR;
+    if(sb(i)>35.3) box(lowerDyn,fx0,fx1,35,sb(i),fz0,fz1,mats.counter,eDark);
+  }
+  if(L.wind){
+    var q=36-36*Math.tan(Math.PI/6), qx=202+36/Math.tan(Math.PI/3), wm=[shapeWood(),mats.counter];
+    hprism(lowerDyn,[[202,36],[238,36],[238,q]],0,13*R,wm,eStair);
+    hprism(lowerDyn,[[202,36],[238,q],[238,0],[qx,0]],0,12*R,wm,eStair);
+    hprism(lowerDyn,[[202,36],[qx,0],[202,0]],0,11*R,wm,eStair);
+  }
+  var zr=north?z1-1.5:z0+1.5;
+  var ax=xb, ay=R+36, bx=xb+L.RUN, by=yn(bx)+36;
+  var len=Math.hypot(bx-ax,by-ay), ang=Math.atan2(by-ay,bx-ax);
+  var rail=new THREE.Mesh(new THREE.BoxGeometry(len,2,2),mats.rail);
+  rail.position.set((ax+bx)/2,(ay+by)/2,zr); rail.rotation.z=ang; lowerDyn.add(rail);
+  [1,4,7,10,13].filter(function(k){return k<=L.NS;}).forEach(function(k){
+    var px=xb+(k-1)*TR+TR/2, top=ay+(by-ay)/(bx-ax)*(px-ax), base=k*R;
+    box(lowerDyn,px-0.75,px+0.75,base,top,zr-0.75,zr+0.75,mats.rail,null);
+  });
+
+  var cb=SLAB_T+34.5;
+  var notch=diag&&north&&cl>xB;
+  var sinkBody=function(X1){ // cabinet body, with the basin cut out of its top
+    var BYb=SLAB_T+36-10;
+    box(topDyn,0,8,SLAB_T,cb,0,38,mats.counter,eDark);
+    box(topDyn,32,X1,SLAB_T,cb,0,38,mats.counter,eDark);
+    box(topDyn,8,32,SLAB_T,BYb,0,38,mats.counter,eDark);
+    box(topDyn,8,32,BYb,cb,0,19,mats.counter,eDark);
+    box(topDyn,8,32,BYb,cb,35.3,38,mats.counter,eDark);
+  };
+  if(notch){
+    sinkBody(xB);
+    box(topDyn,xB,cl,SLAB_T,cb,L.WID,38,mats.counter,eDark);
+    prism(topDyn,[[xB,SLAB_T],[cl,yh(cl)],[cl,cb],[xB,cb]],0,L.WID,mats.counter,eDark);
+  }else{
+    sinkBody(cl);
+  }
+  // countertop with the sink opening cut out
+  box(topDyn,0,8,cb,SLAB_T+36,0,38,mats.top,eDark);
+  box(topDyn,32,cl,cb,SLAB_T+36,0,38,mats.top,eDark);
+  box(topDyn,8,32,cb,SLAB_T+36,0,19,mats.top,eDark);
+  box(topDyn,8,32,cb,SLAB_T+36,35.3,38,mats.top,eDark);
+  // basin 10″ deep: liner floor and four walls
+  var BY=SLAB_T+36-10;
+  box(topDyn,8,32,BY,BY+0.4,19,35.3,mats.dark,null);
+  box(topDyn,8,8.4,BY,SLAB_T+36.01,19,35.3,mats.dark,null);
+  box(topDyn,31.6,32,BY,SLAB_T+36.01,19,35.3,mats.dark,null);
+  box(topDyn,8,32,BY,SLAB_T+36.01,19,19.4,mats.dark,null);
+  box(topDyn,8,32,BY,SLAB_T+36.01,34.9,35.3,mats.dark,null);
+  var dr=new THREE.Mesh(new THREE.RingGeometry(0.7,1.5,20),new THREE.MeshBasicMaterial({color:0x777777,side:THREE.DoubleSide}));
+  dr.rotation.x=-Math.PI/2; dr.position.set(20,BY+0.5,27); topDyn.add(dr);
+  // base cabinet fronts on the room side (z 38 to 38.8)
+  if(!mats.steel){mats.steel=lam(0xb9bdc1);mats.glassD=lam(0x1c1f22);}
+  var fy0=SLAB_T+4, fy1=cb-0.3, FZ0=38, FZ1=38.8, hz1=39.6;
+  var uy=function(x){return (notch&&x>xB)?SLAB_T+(x-xB)*(yh(cl)-SLAB_T)/(cl-xB):SLAB_T;};
+  var front=function(x0,x1,y0,y1,mat){
+    x1=Math.min(x1,cl); if(x1-x0<0.5) return false;
+    var pts=[], yb0=Math.max(y0,uy(x0)), yb1=Math.max(y0,uy(x1));
+    if(yb0>=y1-0.3&&yb1>=y1-0.3) return false;
+    pts.push([x0,Math.min(yb0,y1)]);
+    if(notch&&uy(x0)<y0&&uy(x1)>y0){var xc=xB+(y0-SLAB_T)*(cl-xB)/(yh(cl)-SLAB_T); pts.push([xc,y0]);}
+    pts.push([x1,Math.min(yb1,y1)],[x1,y1],[x0,y1]);
+    prism(topDyn,pts,FZ0,FZ1,mat||mats.cab,eDark); return true;
+  };
+  var handle=function(xc,w,y){ if(xc+w/2>cl) return; box(topDyn,xc-w/2,xc+w/2,y-0.35,y+0.35,FZ1,hz1,mats.dark,null); };
+  var stack=function(x0,x1,n){ // n stacked drawers between the toe kick and the counter
+    var gap=0.4, hh=(fy1-fy0-gap*(n-1))/n;
+    for(var i=0;i<n;i++){
+      var y0=fy0+i*(hh+gap), y1=y0+hh;
+      if(front(x0+0.2,x1-0.2,y0,y1)) handle((x0+x1)/2,Math.min(8,(x1-x0)-5),y1-2.2);
+    }
+  };
+  box(topDyn,0,cl,SLAB_T,fy0,FZ0,FZ0+0.2,mats.dark,null);              // toe kick
+  stack(0,8,3);                                                        // 8″ pull-out drawers
+  // sink base: two doors under a false drawer front
+  front(8.2,31.8,cb-6.2,fy1);
+  front(8.2,19.9,fy0,cb-6.6); front(20.1,31.8,fy0,cb-6.6);
+  handle(20,8,cb-3.2); handle(19.2,0.9,cb-10); handle(20.8,0.9,cb-10);
+  stack(32,50,3);                                                      // 18″ drawers
+  front(50,52,fy0,fy1);                                                // 2″ filler to the oven
+  // oven under the cooktop
+  front(52,76,fy0,fy1,mats.steel);
+  if(76<=cl){
+    box(topDyn,54.5,73.5,fy0+3,fy1-8,FZ1,FZ1+0.2,mats.glassD,null);
+    box(topDyn,54,74,fy1-3.2,fy1-2.4,FZ1,hz1+0.6,mats.dark,null);
+    [57,62,67,72].forEach(function(kx){var kn=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,0.8,12),mats.dark); kn.rotation.x=Math.PI/2; kn.position.set(kx,fy1-5.2,FZ1+0.4); topDyn.add(kn);});
+  }
+  stack(76,97,3); stack(97,118,3);                                     // more drawers east of the stove
+  if(!mats.couch){mats.couch=lam(0x6b4a38);mats.couch2=lam(0x7d5a46);mats.pillowA=lam(0x4f7a5a);mats.pillowB=lam(0x356348);mats.pillowC=lam(0xe8e1d1);mats.legWood=lam(0x2e2018);}
+  var kx0=CLEN, kx1=L.o1, kz0=north?37.75:71.25, kz1=kz0+34;
+  var back0=north?kz0:kz1-8, back1=north?kz0+8:kz1, seat0=north?kz0+8:kz0, seat1=north?kz1:kz1-8, ky=SLAB_T+4;
+  var bz0=north?kz0:kz1-9, bz1=north?kz0+9:kz1, sz0=north?kz0+9:kz0, sz1=north?kz1:kz1-9, sgn=north?-1:1;
+  [[kx0+5,kz0+5],[kx1-5,kz0+5],[kx0+5,kz1-5],[kx1-5,kz1-5]].forEach(function(p){
+    var lg=new THREE.Mesh(new THREE.CylinderGeometry(1.2,0.8,4,10),mats.legWood); lg.position.set(p[0],SLAB_T+2,p[1]); topDyn.add(lg);
+  });
+  rbox(topDyn,kx0,kx1,ky,ky+9,kz0,kz1,2,mats.couch);
+  rbox(topDyn,kx0,kx1,ky+9,ky+31,bz0,bz1,3.5,mats.couch);
+  rbox(topDyn,kx0,kx0+8,ky+9,ky+25,kz0,kz1,3.5,mats.couch);
+  rbox(topDyn,kx1-8,kx1,ky+9,ky+25,kz0,kz1,3.5,mats.couch);
+  var nC=3, cw=(kx1-kx0-16)/nC, ci, cxa, cg;
+  for(ci=0;ci<nC;ci++){
+    cxa=kx0+8+ci*cw;
+    rbox(topDyn,cxa+0.3,cxa+cw-0.3,ky+9,ky+16,sz0,sz1,2.5,mats.couch2,1.6);
+    cg=new THREE.Group(); cg.position.set(cxa+cw/2,ky+16,north?bz1:bz0); cg.rotation.x=sgn*0.17; topDyn.add(cg);
+    rbox(cg,-cw/2+0.3,cw/2-0.3,0,14,north?0.8:-7.6,north?7.6:-0.8,3,mats.couch2,2);
+  }
+  [[kx0+14,-0.35,'pillowA',17],[kx0+8+cw*1.5,0.12,'pillowC',13],[kx1-15,0.38,'pillowB',17]].forEach(function(p){
+    var pg=new THREE.Group(), ps=new THREE.Group(), h2=p[3]/2;
+    pg.position.set(p[0],ky+16+h2*0.92,north?bz1+9.2:bz0-9.2); pg.rotation.x=sgn*0.2; pg.rotation.z=p[1]; topDyn.add(pg);
+    ps.rotation.x=Math.PI/2; pg.add(ps);
+    rbox(ps,-h2,h2,-2.6,2.6,-h2,h2,5.5,mats[p[2]],2);
+  });
+  dim([LX-14,SLAB_T+1,HOZ0],[LX-14,SLAB_T+1,W],'Hall opening 36″');
+  dim([kx0,SLAB_T+1,north?kz1+8:kz0-8],[kx1,SLAB_T+1,north?kz1+8:kz0-8],'Couch '+Math.round(kx1-kx0)+'″ × 34″');
+  document.getElementById('couchSpec').innerHTML='<li>34″ deep × '+Math.round(kx1-kx0)+'″ long with its back against the stair-opening railing, from the end of the counter ('+kx0+'″) to the edge of the landing ('+kx1+'″), with rounded arms and cushions on short dark wood legs, three leaning back cushions and three throw pillows (two green, one cream) set at casual angles.</li>';
+  var fa=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,9,10),mats.dark); fa.position.set(20,SLAB_T+36+4.5,17); topDyn.add(fa);
+  box(topDyn,19.4,20.6,SLAB_T+44,SLAB_T+45.2,17,25,mats.dark,null);
+  box(topDyn,52,76,SLAB_T+35.8,SLAB_T+36.4,14,34.2,mats.dark,null);
+  [[58,19],[70,19],[58,29],[70,29]].forEach(function(p){
+    var b=new THREE.Mesh(new THREE.RingGeometry(1.6,3.2,24),new THREE.MeshBasicMaterial({color:0xcccccc,side:THREE.DoubleSide}));
+    b.rotation.x=-Math.PI/2; b.position.set(p[0],SLAB_T+36.5,p[1]); topDyn.add(b);
+  });
+
+  var hx0=xb, hx1=L.o1, zc=(z0+z1)/2;
+  var P=[hx0,yh(hx0),z0, hx1,yh(hx1),z0, hx1,yh(hx1),z1, hx0,yh(hx0),z1];
+  var hg=new THREE.BufferGeometry();
+  hg.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); hg.setIndex([0,1,2,0,2,3]);
+  hrG.add(new THREE.Mesh(hg,mats.hr));
+  var lp=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(hx0,yh(hx0),z0),new THREE.Vector3(hx1,yh(hx1),z0),new THREE.Vector3(hx1,yh(hx1),z1),new THREE.Vector3(hx0,yh(hx0),z1)]),hrLine);
+  hrG.add(lp);
+  [xb+2*TR,xb+6*TR,xb+10*TR].forEach(function(x){
+    hrG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,yn(x),zc),new THREE.Vector3(x,yh(x),zc)]),hrLine));
+  });
+
+  var roomZ=north?z1+14:z0-14;
+  dim([-24,SLAB_T,0],[-24,SLAB_T,W],'142″');
+  dim([0,SLAB_T,-24],[LX,SLAB_T,-24],'238″');
+  dim([0,SLAB_T+1,58],[cl,SLAB_T+1,58],'Counter '+cl+'″');
+  dim([0,SLAB_T+1,W+T+14],[SWIN[0][0],SLAB_T+1,W+T+14],'To window 1: '+SWIN[0][0]+'″');
+  SWIN.forEach(function(s,i){dim([s[0],SLAB_T+1,W+T+14],[s[1],SLAB_T+1,W+T+14],'S window '+(i+1)+': '+(s[1]-s[0])+'″');});
+  if(notch) dim([xB,SLAB_T+1,46],[cl,SLAB_T+1,46],'Cantilever '+Math.round(cl-xB)+'″');
+  var ox1=L.wind?LX:L.o1;
+  dim([ox,SLAB_T+1,roomZ],[ox1,SLAB_T+1,roomZ],'Opening '+Math.round(ox1-ox)+'″');
+  if(!L.wind) dim([L.o1,SLAB_T+1,roomZ],[LX,SLAB_T+1,roomZ],'Landing '+L.LAND+'″');
+  if(L.wind) dimG.add(sprite('3 winders, 30° each',220,SLAB_T+30,18));
+  dim([xb,1,roomZ+(north?16:-16)],[xb+L.RUN,1,roomZ+(north?16:-16)],'Stair run '+L.RUN+'″');
+  var vx=LX+T+22, vz=-26;
+  dim([vx,0,vz],[vx,SLAB_B,vz],'7′8″');
+  dim([vx,SLAB_B,vz],[vx,SLAB_T,vz],'1′4″');
+  dim([vx,SLAB_T,vz],[vx,CEIL,vz],'8′3″');
+  dimG.add(sprite('Sill 2″ below counter, 10″ deep',(WX0+WX1)/2,SILL_Y+62,-40));
+  dimG.add(sprite('West · Park Ave',-80,CEIL+30,W/2));
+  dimG.add(sprite('East · rear',LX+80,CEIL+30,W/2));
+  dimG.add(sprite('North',LX/2,CEIL+30,-60));
+  dimG.add(sprite('South',LX/2,CEIL+30,W+60));
+
+  var s=document.getElementById('stairSpec');
+  var clr=(SLAB_B-R).toFixed(0);
+  var ut=state.code==='utah';
+  document.getElementById('codeTitle').textContent=ut?'Stair to code (Utah-amended IRC R311.7, which Park City follows)':'Stair to national IRC R311.7 (for comparison)';
+  s.innerHTML='<li>14 risers at '+R.toFixed(2)+'″ (max '+(ut?'8″':'7¾″')+') over 9′0″ floor to floor</li>'+
+    '<li>'+(L.wind?'10 straight treads':'13 treads')+' at '+L.TR+'″ (min '+(ut?'9″':'10″')+'), so the '+(L.wind?'straight ':'')+'run is '+L.RUN+'″'+(ut?'. Nosing of ¾″ to 1¼″ is required because treads are under 10″.':'')+'</li>'+
+    '<li>Treads are dark wood to match the floors, risers and the winder base are white. Under the flight: a white closet with two stepped doors where it is low, then a 24″ compact washer and dryer side by side with a white cabinet fascia above them.</li>'+
+    '<li>Riser and tread variation within the flight: 3/8″ max</li>'+
+    '<li>'+L.WID+'″ wide (min 36″), handrail 36″ high (34 to 38″ allowed)</li>'+
+    (diag
+      ?'<li>Headroom 80″ (6′8″) all the way up: the red plane is the minimum. The slab underside is cut diagonally along it from '+xA.toFixed(0)+'″ to '+xB.toFixed(0)+'″ from the west wall, ending in a knife edge.</li>'
+      :'<li>Headroom '+clr+'″ at the lowest point under the slab (min 6′8″ = 80″). The floor opening starts at the 2nd riser.</li>')+
+    '<li>Floor opening '+Math.round((L.wind?LX:L.o1)-ox)+'″ × '+L.WID+'″ with a 36″ solid rusted steel guard (5/16″ plate) along the south edge of the opening only (east to west), running right up to the end of the counter</li>'+
+    (L.wind
+      ?'<li>Winder turn: the top step starts at the south edge of the landing (z 36″) and 3 winders turn 90° left in the 36″ × 36″ corner. Depth at the 12″ walkline is 6.3″ and 0″ at the inside corner. Utah wants 10″ at 12″ and at least 6″ everywhere, so this turn does not meet the winder rule as drawn. A compliant turn needs about 56″ × 56″ (5 winders at 18° around a point 20″ off the inside corner). Handrail around the turn is not drawn.</li>'
+      :'<li>Top landing '+L.LAND+'″ deep, bottom landing clear of the first riser</li>');
+  var c=document.getElementById('counterSpec');
+  c.innerHTML='<li>'+cl+'″ long × 38″ deep × 36″ high along the north wall from the west wall</li>'+
+    (notch?'<li>Cantilever: the last '+Math.round(cl-xB)+'″ floats over the stair, fixed to the wall (needs an engineer). Its underside is cut along the red plane and ends '+(yh(cl)-SLAB_T).toFixed(1)+'″ above the floor. Doors and toe kick stay on the room side.</li>':'')+
+    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), 18″ of drawers, a 2″ filler, a 24″ oven under the cooktop, then two 21″ drawer banks to the east end. Toe kick stays on all of it.</li>'+
+    '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop 52″ from the west end (24″ × 20″), both toward the room side as in your sketch</li>'+
+    '<li>Finishes: white walls (the north wall has a light brown veneer that stops at the end of the counter, 118″), white cabinets, dark wood floor upstairs and slate floor downstairs, and a counter, north wall veneer (1½″) and the two window sills by the counter in a Taj Mahal-style quartzite: a warm cream with soft gold-gray veining and light speckle, drawn as a texture rather than a scan, so the veins stretch a little on the long faces.</li>'+
+    '<li>Open shelves: 3 live-edge walnut-toned floating shelves from 2″ off the west wall right up against the cabinet stack, a full 10″ deep for most of the run with a rounded end that sweeps back to the wall so the street window stays clear</li>'+
+    '<li>Wall cabinets: a stack from the counter up to the ceiling, 39″ wide and 10″ deep off the north wall, from 3″ past the sink edge to 3″ before the window (3 tiers of 2 doors, drawn as a first pass)</li>'+
+    '<li>Window in the north wall at the east end of the counter run (counter is now '+CLEN+'″, 3″ past the window), with a 38″ × 10″ sill 34″ high (2″ below the counter top). The glass sits on the sill, 10″ in from the counter edge, toward the outside face.</li>'+
+    (cl>=CLEN?'':'<li>The counter stops at '+cl+'″, so only the first '+Math.max(0,cl-WX0)+'″ of the window run sits above it. The rest looks out over the stair opening.</li>');
+  var w=document.getElementById('warn');
+  if(L.wind){
+    w.innerHTML='Winder alternate: the straight flight shrinks to '+L.RUN+'″, so the stair starts '+L.xb+'″ from the west wall and the full '+CLEN+'″ counter clears the floor opening by '+Math.round((L.diag?L.xB:L.o0)-CLEN)+'″ with no notch or cantilever. The catch: the 3-winder turn does not meet Utah’s 10″ at 12″ walkline rule (see the stair notes).';
+  }else if(north&&diag){
+    w.innerHTML='With the diagonal floor cut the counter keeps its full '+CLEN+'″. The slab edge follows the red 6′8″ plane out to '+xB.toFixed(0)+'″ from the west wall, and the last '+Math.round(cl-xB)+'″ of the cabinet cantilevers over the stair. A real slab edge needs some thickness and the cantilever needs an engineer, so treat '+xB.toFixed(0)+'″ as the ideal.';
+  }else if(north){
+    w.innerHTML='<b>Conflict:</b> a code stair needs a '+L.RUN+'″ run ('+(ut?'Utah IRC':'national IRC')+'), but your sketch shows about 98″. With a flat floor cut the opening starts '+L.o0+'″ from the west wall, so the counter shrinks from '+CLEN+'″ to '+cl+'″ and the window ends up over the stair opening instead of the counter. Try the diagonal floor cut, or “South wall”.';
+  }else{
+    w.innerHTML='The code stair now sits on the south wall, so the '+CLEN+'″ counter stays intact with a 68″ aisle between counter and stair opening. Entry door swing is clear of the opening.';
+  }
+}
+
+function applyMaterial(){
+  var solid=state.walls==='solid';
+  mats.wall.opacity=solid?1:0.14; mats.wall.transparent=!solid; mats.wall.depthWrite=solid; mats.wall.needsUpdate=true;
+  var seSolid=solid&&!state.seGhost; mats.wallSE.opacity=seSolid?1:0.14; mats.wallSE.transparent=!seSolid; mats.wallSE.depthWrite=seSolid; mats.wallSE.needsUpdate=true;
+  mats.wallStone.opacity=solid?1:0.14; mats.wallStone.transparent=!solid; mats.wallStone.depthWrite=solid; mats.wallStone.needsUpdate=true;
+  mats.ground.opacity=solid?0.9:0.5; mats.ground.needsUpdate=true;
+}
+function applyVis(){
+  lowerG.visible=state.level!=='top';
+  topG.visible=state.level!=='lower';
+  roofG.visible=state.roof&&state.level!=='lower';
+  groundG.visible=state.ground;
+  dimG.visible=state.dims;
+  hrG.visible=state.hr;
+}
+var views={
+  iso:{p:[419,330,401],t:[119,100,71]},
+  plan:{p:[119,720,74],t:[119,100,71]},
+  north:{p:[119,150,720],t:[119,110,71]},
+  west:{p:[-680,150,71],t:[0,130,71]}
+};
+function setView(k){
+  var v=views[k]; state.view=k;
+  camera.position.set(v.p[0],v.p[1],v.p[2]); controls.target.set(v.t[0],v.t[1],v.t[2]); controls.update();
+}
+function pressed(sel,attr,val){
+  document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===val?'true':'false');});
+}
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-view');setView(k);pressed('[data-view]','data-view',k);});});
+document.querySelectorAll('[data-level]').forEach(function(b){b.addEventListener('click',function(){state.level=b.getAttribute('data-level');pressed('[data-level]','data-level',state.level);applyVis();});});
+document.querySelectorAll('[data-walls]').forEach(function(b){b.addEventListener('click',function(){state.walls=b.getAttribute('data-walls');pressed('[data-walls]','data-walls',state.walls);applyMaterial();});});
+document.querySelectorAll('[data-stair]').forEach(function(b){b.addEventListener('click',function(){state.stair=b.getAttribute('data-stair');pressed('[data-stair]','data-stair',state.stair);buildDynamic();});});
+document.querySelectorAll('[data-code]').forEach(function(b){b.addEventListener('click',function(){state.code=b.getAttribute('data-code');pressed('[data-code]','data-code',state.code);buildDynamic();});});
+document.querySelectorAll('[data-type]').forEach(function(b){b.addEventListener('click',function(){state.type=b.getAttribute('data-type');if(state.type==='winder'){state.stair='north';pressed('[data-stair]','data-stair','north');}pressed('[data-type]','data-type',state.type);buildDynamic();});});
+document.querySelectorAll('[data-cut]').forEach(function(b){b.addEventListener('click',function(){state.cut=b.getAttribute('data-cut');pressed('[data-cut]','data-cut',state.cut);buildDynamic();});});
+document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-tog');state[k]=!state[k];b.setAttribute('aria-pressed',state[k]?'true':'false');applyMaterial();applyVis();});});
+
+function resize(){
+  var w=wrap.clientWidth||600,h=wrap.clientHeight||400;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(wrap);
+window.addEventListener('resize',resize);
+
+buildDynamic(); applyMaterial(); applyVis(); resize(); setView('iso');
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
+})();
+</script>
+</body>
+</html>
