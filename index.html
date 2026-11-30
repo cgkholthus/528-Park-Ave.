@@ -799,7 +799,7 @@ function buildDynamic(){
   front(8.2,31.8,cb-6.2,fy1);
   front(8.2,19.9,fy0,cb-6.6); front(20.1,31.8,fy0,cb-6.6);
   handle(20,8,cb-3.2); handle(19.2,0.9,cb-10); handle(20.8,0.9,cb-10);
-  stack(32,50,3);                                                      // 18″ drawers
+  front(32.2,49.8,fy0,fy1); handle(41,10,fy1-2.2);                     // 18″ panel-ready dishwasher, one full-height cabinet panel
   front(50,52,fy0,fy1);                                                // 2″ filler to the oven
   // oven under the cooktop
   front(52,76,fy0,fy1,mats.steel);
@@ -900,7 +900,7 @@ function buildDynamic(){
   var c=document.getElementById('counterSpec');
   c.innerHTML='<li>'+cl+'″ long × 38″ deep × 36″ high along the north wall from the west wall</li>'+
     (notch?'<li>Cantilever: the last '+Math.round(cl-xB)+'″ floats over the stair, fixed to the wall (needs an engineer). Its underside is cut along the red plane and ends '+(yh(cl)-SLAB_T).toFixed(1)+'″ above the floor. Doors and toe kick stay on the room side.</li>':'')+
-    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), 18″ of drawers, a 2″ filler, a 24″ oven under the cooktop, then two 21″ drawer banks to the east end. Toe kick stays on all of it.</li>'+
+    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, a 24″ oven under the cooktop, then two 21″ drawer banks to the east end. Toe kick stays on all of it.</li>'+
     '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop 52″ from the west end (24″ × 20″), both toward the room side as in your sketch</li>'+
     '<li>Finishes: white walls (the north wall has a light brown veneer that stops at the end of the counter, 118″), white cabinets, dark wood floor upstairs and slate floor downstairs, and a counter, north wall veneer (1½″) and the two window sills by the counter in a Taj Mahal-style quartzite: a warm cream with soft gold-gray veining and light speckle, drawn as a texture rather than a scan, so the veins stretch a little on the long faces.</li>'+
     '<li>Open shelves: 3 live-edge walnut-toned floating shelves from 2″ off the west wall right up against the cabinet stack, a full 10″ deep for most of the run with a rounded end that sweeps back to the wall so the street window stays clear</li>'+
