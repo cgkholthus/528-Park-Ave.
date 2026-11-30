@@ -39,7 +39,6 @@ li{margin:2px 0}
 <button data-view="plan" aria-pressed="false">Plan</button>
 <button data-view="north" aria-pressed="false">Looking north</button>
 <button data-view="west" aria-pressed="false">Street (west)</button>
-<button data-view="photo" aria-pressed="false">Photo view</button>
 </div>
 <div class="grp"><b>Level</b>
 <button data-level="both" aria-pressed="true">Both</button>
@@ -56,7 +55,6 @@ li{margin:2px 0}
 <button data-tog="ground" aria-pressed="true">Ground</button>
 <button data-tog="hr" aria-pressed="false">Headroom plane</button>
 <button data-tog="dims" aria-pressed="false">Dimensions</button>
-<button data-tog="real" aria-pressed="false">Realistic light</button>
 </div>
 <div class="grp"><b>Code</b>
 <button data-code="utah" aria-pressed="true">Utah IRC (8″ / 9″)</button>
@@ -99,10 +97,6 @@ li{margin:2px 0}
 <li>Coffee tables: two 15″ wood cubes with a white painted stripe, in front of the couch and nudged slightly out of line. Each is 17″ high, with 5″ of wood at the top and bottom and a 7″ white band, from your reference photo.</li></ul>
 <h2>East hall opening</h2>
 <ul id="hallSpec"><li>A 36″ wide opening in the east wall at the south end (z 106″ to 142″, running from the south wall), open full height to the ceiling with no header or casing, on both levels. The wall it is cut from is 6″ thick, as on your floor plan.</li></ul>
-<h2>Photo view</h2>
-<ul><li>“Photo view” puts the camera at eye level by the round table, looking east toward the hall like your reference photo, and turns on realistic light. “Realistic light” can be switched on in any view.</li>
-<li>Realistic light swaps the sketch materials for physically based ones (satin dark oak floor, matte warm-white walls, polished stone, chrome, glass), sends low winter sun through the south windows with soft shadows, adds soft sky fill and a warm crystal flush mount over the living room, and hides the sketch outlines. It also adds a ceiling, 5″ white baseboards and crown molding, which only show in this mode.</li>
-<li>It is a live 3D render, so it will look like a good architectural visualization, not a photograph.</li></ul>
 <h2>Couch</h2>
 <ul id="couchSpec"></ul>
 <h2>Assumptions to confirm</h2>
@@ -920,112 +914,6 @@ function resize(){
 }
 if(window.ResizeObserver)new ResizeObserver(resize).observe(wrap);
 window.addEventListener('resize',resize);
-
-// photo view: realistic lighting (physically based materials, sun through the south windows with soft shadows, ACES tone mapping), a ceiling, baseboards, crown molding and a crystal flush mount, matched to the reference photo
-(function(){
-  state.real=false;
-  var on=false, saved={}, maps=[], cache=new Map(), amb=null;
-  scene.children.forEach(function(c){if(c.isAmbientLight)amb=c;});
-  var extras=new THREE.Group(); extras.visible=false; scene.add(extras);
-  var hemi=new THREE.HemisphereLight(0xfbfaf6,0x6b5644,0.75); hemi.visible=false; scene.add(hemi);
-  var lamp=new THREE.PointLight(0xffe2b8,0.3,0); lamp.position.set(160,CEIL-14,71); lamp.visible=false; scene.add(lamp);
-  var trim=new THREE.MeshStandardMaterial({color:new THREE.Color(0xf3f1ea).convertSRGBToLinear(),roughness:0.55});
-  var ceil=new THREE.Mesh(new THREE.PlaneGeometry(490,170),new THREE.MeshStandardMaterial({color:new THREE.Color(0xf6f5f0).convertSRGBToLinear(),roughness:0.95}));
-  ceil.geometry.rotateX(Math.PI/2); ceil.position.set(229,CEIL-0.02,71); ceil.receiveShadow=true; ceil.castShadow=true; extras.add(ceil);
-  function tb(x0,x1,y0,y1,z0,z1){var m=box(extras,x0,x1,y0,y1,z0,z1,trim,null); m.castShadow=true; m.receiveShadow=true;}
-  var B=SLAB_T, t=0.75;
-  tb(0,LX,B,B+5,0,t); tb(0,275,B,B+5,W-t,W); tb(0,t,B,B+5,0,DZ0); tb(0,t,B,B+5,DZ1,W); tb(LX-t,LX,B,B+5,0,HOZ0);
-  [[1.25,CEIL-4.5,CEIL],[3,CEIL-1.5,CEIL]].forEach(function(c){var d=c[0];
-    tb(0,LX,c[1],c[2],0,d); tb(0,275,c[1],c[2],W-d,W); tb(0,d,c[1],c[2],0,W); tb(LX-d,LX,c[1],c[2],0,HOZ0);});
-  var crys=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.05,metalness:0.1,transparent:true,opacity:0.7,emissive:new THREE.Color(0x3a3020)});
-  var chrome=new THREE.MeshStandardMaterial({color:0xdddddd,roughness:0.2,metalness:1});
-  var cap=new THREE.Mesh(new THREE.CylinderGeometry(4,4,1,24),chrome); cap.position.set(160,CEIL-0.6,71); extras.add(cap);
-  var r=rng(7), i, a, rr, s;
-  for(i=0;i<46;i++){a=r()*6.283; rr=Math.sqrt(r())*8.5; s=new THREE.Mesh(new THREE.SphereGeometry(1.1+r()*0.9,12,8),crys); s.position.set(160+Math.cos(a)*rr,CEIL-2-r()*(10-rr*0.6),71+Math.sin(a)*rr); extras.add(s);}
-  function rough(m){
-    var im=m.map&&m.map.image;
-    if(m===mats.glass) return [0.05,0];
-    if(m===mats.mirror) return [0.05,0.9];
-    if(m===mats.applChrome||m===mats.steel) return [0.3,0.9];
-    if(m===mats.rust) return [0.75,0.35];
-    if(m===mats.tvs) return [0.15,0];
-    if(m===mats.appl) return [0.25,0];
-    if(im&&im===FLOOR_T.image) return [0.55,0];
-    if(im&&(im===STONE_T.image||(mats.tile&&mats.tile.map&&im===mats.tile.map.image)||(mats.seat&&mats.seat.map&&im===mats.seat.map.image))) return [0.3,0];
-    return [0.88,0];
-  }
-  function std(m){
-    if(!m||!m.isMeshLambertMaterial) return m;
-    var s=cache.get(m); if(!s){s=new THREE.MeshStandardMaterial(); cache.set(m,s);}
-    s.color.copy(m.color).convertSRGBToLinear(); s.map=m.map||null;
-    if(m.map&&maps.indexOf(m.map)<0)maps.push(m.map);
-    s.transparent=m.transparent; s.opacity=m.opacity; s.depthWrite=m.depthWrite; s.side=m.side;
-    s.polygonOffset=m.polygonOffset; s.polygonOffsetFactor=m.polygonOffsetFactor; s.polygonOffsetUnits=m.polygonOffsetUnits;
-    var q=rough(m); s.roughness=q[0]; s.metalness=q[1];
-    if(m===mats.glass){s.opacity=0.12; s.color.setHex(0xdfeef5);}
-    s.needsUpdate=true; return s;
-  }
-  function eachMesh(f){scene.traverse(function(o){if(o.parent===extras||o===extras)return; f(o);});}
-  function realOn(){
-    if(!on){
-      saved={walls:state.walls,se:state.seGhost,sp:sun.position.clone(),si:sun.intensity,ai:amb?amb.intensity:0};
-      on=true;
-    }
-    state.walls='solid'; state.seGhost=false; _am();
-    maps=[];
-    eachMesh(function(o){
-      if(o.isMesh){
-        if(!o.userData.lam)o.userData.lam=o.material;
-        var L=o.userData.lam; o.material=Array.isArray(L)?L.map(std):std(L);
-        var tr=Array.isArray(o.material)?o.material.some(function(x){return x.transparent;}):o.material.transparent;
-        o.castShadow=!tr; o.receiveShadow=true;
-      }else if(o.isLine||o.isLineSegments||o.isSprite){
-        if(o.userData.lv===undefined)o.userData.lv=o.visible; o.visible=false;
-      }
-    });
-    maps.forEach(function(t){t.encoding=THREE.sRGBEncoding; t.needsUpdate=true;});
-    renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
-    renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    renderer.setClearColor(0xeef2f4,1);
-    sun.position.set(455,550,818); sun.target.position.set(230,100,71); if(!sun.target.parent)scene.add(sun.target);
-    sun.intensity=2.2; sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
-    var sc=sun.shadow.camera; sc.left=-330; sc.right=330; sc.top=330; sc.bottom=-330; sc.near=1; sc.far=2600; sc.updateProjectionMatrix();
-    sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.6; sun.shadow.radius=3;
-    if(amb)amb.intensity=0.22; hemi.visible=true; lamp.visible=true; extras.visible=true;
-    dimG.visible=false; hrG.visible=false; roofG.visible=false;
-  }
-  function realOff(){
-    if(!on)return; on=false;
-    eachMesh(function(o){
-      if(o.isMesh&&o.userData.lam){o.material=o.userData.lam; o.castShadow=false; o.receiveShadow=false;
-        (Array.isArray(o.material)?o.material:[o.material]).forEach(function(x){x.needsUpdate=true;});}
-      else if((o.isLine||o.isLineSegments||o.isSprite)&&o.userData.lv!==undefined){o.visible=o.userData.lv; delete o.userData.lv;}
-    });
-    maps.forEach(function(t){t.encoding=THREE.LinearEncoding; t.needsUpdate=true;});
-    renderer.outputEncoding=THREE.LinearEncoding; renderer.toneMapping=THREE.NoToneMapping; renderer.toneMappingExposure=1;
-    renderer.shadowMap.enabled=false; renderer.setClearColor(BG,1);
-    sun.position.copy(saved.sp); sun.target.position.set(0,0,0); sun.intensity=saved.si; sun.castShadow=false;
-    if(amb)amb.intensity=saved.ai; hemi.visible=false; lamp.visible=false; extras.visible=false;
-    state.walls=saved.walls; state.seGhost=saved.se;
-    pressed('[data-walls]','data-walls',state.walls);
-    document.querySelectorAll('[data-tog="seGhost"]').forEach(function(b){b.setAttribute('aria-pressed',state.seGhost?'true':'false');});
-    _am(); _av();
-  }
-  function sync(){
-    document.querySelectorAll('[data-tog="real"]').forEach(function(b){b.setAttribute('aria-pressed',state.real?'true':'false');});
-    if(state.real)realOn(); else realOff();
-  }
-  var _am=applyMaterial, _av=applyVis, _bd=buildDynamic, _sv=setView;
-  applyMaterial=function(){_am(); if(on)realOn();};
-  applyVis=function(){_av(); sync();};
-  buildDynamic=function(){_bd(); if(on)realOn();};
-  views.photo={p:[40,SLAB_T+58,98],t:[238,SLAB_T+46,64]};
-  setView=function(k){
-    camera.fov=k==='photo'?60:35; camera.updateProjectionMatrix();
-    if(k==='photo'){state.real=true; sync();}
-    _sv(k);
-  };
-})();
 
 buildDynamic(); applyMaterial(); applyVis(); resize(); setView('iso');
 (function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
