@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 <h2>Lower level: west wall cabinets</h2>
 <ul><li>Floor-to-ceiling white cabinets, 24″ deep, run the full length of the west wall (142″), with vertical-seam doors about 20″ wide facing the room.</li></ul>
 <h2>Lower level: living and dining</h2>
-<ul><li>Living at the street end: a 55″ TV wall-mounted on the north wall, a low modern charcoal sectional from your photo (9′ long, 37″ deep, thin raked legs, deep loose cushions) with a chaise at the west end that has its own back and armrest (42″ by 40″, guessed from the photo) and a low rounded arm at the east end, a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit), and an armless black corduroy swivel chair with tufting and a chrome five-star base, turned toward the coffee table.</li>
+<ul><li>Living at the street end: a 55″ TV wall-mounted on the north wall, a low modern charcoal sectional from your photo (9′ long, 37″ deep, thin raked legs, deep loose cushions) with a chaise at the west end that has its own back and armrest (40″ wide, 32″ projection) and a low rounded arm at the east end that stops at the 37″ sofa depth, a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit), and an armless black corduroy swivel chair with tufting and a chrome five-star base, turned toward the coffee table.</li>
 <li>Dining at the east end: a 42″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four armless white molded-plastic bucket chairs on wood dowel legs set on the diagonals and tucked in close under the top.</li>
 <li>A 36″ walkway stays clear in front of the laundry and the stair landing, and about 33″ stays clear along the east wall to the bedroom hall. Turn on Furniture to see all of it.</li></ul>
 <h2>Couch</h2>
@@ -612,13 +612,14 @@ mats.cab=lam(0xf7f5f0);
   var bronze=lam(0x6b5a45);
   // 55" TV wall-mounted on the north wall, centered between the bottom of the stair and the west cabinets
   box(g,44,92,34,62,0.2,1.6,mats.tvb,null); box(g,44.5,91.5,34.5,61.5,1.6,1.7,mats.tvs,null);
-  // low modern charcoal sectional along the south wall, from your photo: 9′ (108″) long, 37″ deep, thin raked metal legs, deep loose seat and back cushions; chaise at the west end with its own back and armrest (42″ by 40″, guessed from the photo), a low rounded arm at the east end
-  [[37,108],[139,108],[37,139],[139,139],[37,66],[71,66]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(1,0.7,6,10),legD); l.position.set(p[0],3,p[1]); g.add(l);});
-  rbox(g,34,142,6,15,105,142,2,fab); rbox(g,34,74,6,15,63,105,2,fab);
+  // low modern charcoal sectional along the south wall, from your photo: 9′ (108″) long, 37″ deep, thin raked metal legs, deep loose seat and back cushions; chaise at the west end with its own back and armrest, now 10″ shorter and pulled south (32″ projection), a low rounded arm at the east end stopping at the 37″ sofa depth
+  [[37,108],[139,108],[37,139],[139,139],[37,76],[71,76]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(1,0.7,6,10),legD); l.position.set(p[0],3,p[1]); g.add(l);});
+  rbox(g,34,142,6,15,105,142,2,fab); rbox(g,34,74,6,15,73,105,2,fab);
   rbox(g,76,102,15,21,106,132,3,fab2,2); rbox(g,102,128,15,21,106,132,3,fab2,2);
-  rbox(g,34.5,73.5,15,21,64,104,3,fab2,2);
+  rbox(g,34.5,73.5,15,21,74,104,3,fab2,2);
   rbox(g,34,66,21,38,133,141.5,3,fab,2); rbox(g,66,98,21,38,133,141.5,3,fab,2); rbox(g,98,130,21,38,133,141.5,3,fab,2);
-  rbox(g,34,46,15,24,63,142,5,fab,3);
+  rbox(g,34,46,15,24,105,142,5,fab,3);
+  rbox(g,34,46,15,24,73,105,5,fab,3);
   rbox(g,130,142,15,24,105,142,5,fab,3);
   // coffee table: carved giltwood with a cream onyx top, cabriole legs with scroll feet, a cream center panel on the long aprons
   (function(){
