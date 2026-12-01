@@ -807,15 +807,15 @@ function buildDynamic(){
     var rg=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.8,28),mats.applChrome); rg.rotation.x=Math.PI/2; rg.position.set(uc,14,north?az1+0.2:az0-0.2); lowerDyn.add(rg);
     var gl=new THREE.Mesh(new THREE.CylinderGeometry(6,6,0.9,28),mats.applGlass); gl.rotation.x=Math.PI/2; gl.position.set(uc,14,north?az1+0.3:az0-0.3); lowerDyn.add(gl);
     dimG.add(sprite(u[1],uc,40,north?az1+4:az0-4));
-    // white cabinet doors in front of each machine, a pair that meets in the middle
-    var dz0=north?z1:z0-0.8, dz1=north?z1+0.8:z0, hz0=north?dz1:dz0-0.9, hz1=north?dz1+0.9:dz0;
-    box(lowerDyn,ux+0.2,uc-0.15,0.5,34.8,dz0,dz1,mats.counter,eDark); box(lowerDyn,uc+0.15,ux+23.8,0.5,34.8,dz0,dz1,mats.counter,eDark);
+    // white cabinet doors flush with the appliance's room-facing front, a pair that meets in the middle
+    var frf=north?az0:az1, dz0=north?frf-0.8:frf, dz1=north?frf:frf+0.8, hz0=north?dz0-0.7:dz1, hz1=north?dz0:dz1+0.7;
+    box(lowerDyn,ux+0.2,uc-0.15,0.2,34.6,dz0,dz1,mats.counter,eDark); box(lowerDyn,uc+0.15,ux+23.8,0.2,34.6,dz0,dz1,mats.counter,eDark);
     box(lowerDyn,uc-2.3,uc-1.6,22,30,hz0,hz1,mats.dark,null); box(lowerDyn,uc+1.6,uc+2.3,22,30,hz0,hz1,mats.dark,null);
   });
   var wend=wx0+48;
   if(wend<xb+L.NS*TR&&xb+L.NS*TR-wend<8) box(lowerDyn,wend,xb+L.NS*TR,0,34,az0,az1,mats.counter,eDark);
   // lower level, along the stair wall: a 20″ deep closet whose doors face the bottom step, then floor-to-ceiling cabinets facing the room back to the west wall; the 36″ landing stays clear
-  (function(){var cx1=xb-L.LAND, cx0=cx1-20, cz0=north?0:W-24, cz1=north?24:W, fz=north?cz1:cz0, d=north?1:-1, n, w, k, a, hx, kz0=north?0:W-36, kz1=north?36:W, zm=(kz0+kz1)/2; // closet 36″ from the wall, cabinets 24″
+  (function(){var cx1=xb-L.LAND, cx0=cx1-20, cz0=north?0:W-36, cz1=north?36:W, fz=north?cz1:cz0, d=north?1:-1, n, w, k, a, hx, kz0=cz0, kz1=cz1, zm=(kz0+kz1)/2; // closet and cabinets both 36″ from the wall
     if(cx0<12)return;
     box(lowerDyn,cx0,cx1,0,SLAB_B,kz0,kz1,mats.counter,eDark);
     box(lowerDyn,cx1,cx1+0.8,4,SLAB_B-1,kz0+0.25,zm-0.15,mats.counter,eDark); box(lowerDyn,cx1,cx1+0.8,4,SLAB_B-1,zm+0.15,kz1-0.25,mats.counter,eDark);
@@ -993,7 +993,7 @@ function buildDynamic(){
   document.getElementById('codeTitle').textContent=ut?'Stair to code (Utah-amended IRC R311.7, which Park City follows)':'Stair to national IRC R311.7 (for comparison)';
   s.innerHTML='<li>14 risers at '+R.toFixed(2)+'″ (max '+(ut?'8″':'7¾″')+') over 9′0″ floor to floor</li>'+
     '<li>'+(L.wind?'10 straight treads':'13 treads')+' at '+L.TR+'″ (min '+(ut?'9″':'10″')+'), so the '+(L.wind?'straight ':'')+'run is '+L.RUN+'″'+(ut?'. Nosing of ¾″ to 1¼″ is required because treads are under 10″.':'')+'</li>'+
-    '<li>Treads are dark wood to match the floors, risers and the winder base are white. Under the flight: a white closet with two stepped doors where it is low, then a 24″ compact washer and dryer side by side behind white cabinet doors (a pair in front of each machine), with a white cabinet fascia above them.</li>'+
+    '<li>Treads are dark wood to match the floors, risers and the winder base are white. Under the flight: a white closet with two stepped doors where it is low, then a 24″ compact washer and dryer side by side behind white cabinet doors (a pair in front of each machine) with a white cabinet fascia above them.</li>'+
     '<li>Riser and tread variation within the flight: 3/8″ max</li>'+
     '<li>'+L.WID+'″ wide (min 36″), handrail 36″ high (34 to 38″ allowed)</li>'+
     (diag
