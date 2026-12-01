@@ -133,10 +133,10 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 <li>Coffee tables: two 15″ wood cubes with a white painted stripe, in front of the couch and nudged slightly out of line. Each is 17″ high, with 5″ of wood at the top and bottom and a 7″ white band, from your reference photo.</li></ul>
 <h2>East hall opening</h2>
 <ul id="hallSpec"><li>A 36″ wide opening in the east wall at the south end (z 106″ to 142″, running from the south wall), open full height to the ceiling with no header or casing, on both levels. The wall it is cut from is 6″ thick, as on your floor plan.</li></ul>
-<h2>Lower level: cabinets at the foot of the stair</h2>
-<ul><li>Along the north wall, 24″ deep (north to south). Coming down the stair you face a 20″ deep closet (56″ to 76″ from the west wall), 36″ out from the north wall, with two 18″ doors facing the bottom step. Behind it, floor-to-ceiling white cabinets run from the west wall to 56″, with their doors facing the room (three 19″ doors). A 36″ landing stays clear between the closet doors and the bottom step, which is 112″ from the west wall. Both follow the stair options: with the straight stair the bottom step moves and they shift to keep the 36″ landing.</li></ul>
+<h2>Lower level: west wall cabinets</h2>
+<ul><li>Floor-to-ceiling white cabinets, 24″ deep, run the full length of the west wall (142″), with vertical-seam doors about 20″ wide facing the room. The 55″ TV is wall-mounted on the cabinet face at the living end.</li></ul>
 <h2>Lower level: living and dining</h2>
-<ul><li>Living at the street end: a 55″ TV on the west wall, a compact charcoal L sectional facing it (64″ run, with the chaise along the south wall reaching toward the TV, about 66″ from couch to screen), a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit), and an armless black corduroy swivel chair with tufting and a chrome five-star base at the north end of the couch, turned toward the coffee table.</li>
+<ul><li>Living at the street end: a 55″ TV mounted on the new west-wall cabinets, a compact charcoal L sectional facing it (64″ run, with the chaise along the south wall reaching toward the TV, about 66″ from couch to screen), a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit), and an armless black corduroy swivel chair with tufting and a chrome five-star base at the north end of the couch, turned toward the coffee table.</li>
 <li>Dining at the east end: a 54″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four armless white molded-plastic bucket chairs on wood dowel legs set on the diagonals and tucked well under the top.</li>
 <li>A 36″ walkway stays clear in front of the laundry and the stair landing, and about 33″ stays clear along the east wall to the bedroom hall. Turn on Furniture to see all of it.</li></ul>
 <h2>Couch</h2>
@@ -610,8 +610,8 @@ mats.cab=lam(0xf7f5f0);
   var g=lowerStatic, n0=g.children.length, i;
   var fab=lam(0x5d6063), fab2=lam(0x6a6d70), legD=lam(0x2b2622), cog=lam(0x7a4e33), cog2=lam(0x8a5c3e), oak=lam(0xb8875a), shell=lam(0xf4f4f1);
   var bronze=lam(0x6b5a45);
-  // 55" TV on the west wall
-  box(g,0.2,1.6,34,62,68,116,mats.tvb,null); box(g,1.6,1.7,34.5,61.5,68.5,115.5,mats.tvs,null);
+  // 55" TV mounted on the face of the new west-wall cabinets
+  box(g,25.9,27.3,34,62,68,116,mats.tvb,null); box(g,27.3,27.4,34.5,61.5,68.5,115.5,mats.tvs,null);
   // compact L sectional facing the TV: 64" run, with the chaise (the leg of the L) along the south wall reaching toward the TV
   [[69,79],[97,79],[69,137],[97,137],[39,113],[39,137]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(1.1,0.8,4,10),legD); l.position.set(p[0],2,p[1]); g.add(l);});
   rbox(g,66,100,4,13,76,140,2,fab); rbox(g,36,66,4,13,110,140,2,fab);
@@ -814,18 +814,11 @@ function buildDynamic(){
   });
   var wend=wx0+48;
   if(wend<xb+L.NS*TR&&xb+L.NS*TR-wend<8) box(lowerDyn,wend,xb+L.NS*TR,0,34,az0,az1,mats.counter,eDark);
-  // lower level, along the stair wall: a 20″ deep closet whose doors face the bottom step, then floor-to-ceiling cabinets facing the room back to the west wall; the 36″ landing stays clear
-  (function(){var cx1=xb-L.LAND, cx0=cx1-20, cz0=north?0:W-36, cz1=north?36:W, fz=north?cz1:cz0, d=north?1:-1, n, w, k, a, hx, kz0=cz0, kz1=cz1, zm=(kz0+kz1)/2; // closet and cabinets both 36″ from the wall
-    if(cx0<12)return;
-    box(lowerDyn,cx0,cx1,0,SLAB_B,kz0,kz1,mats.counter,eDark);
-    box(lowerDyn,cx1,cx1+0.8,4,SLAB_B-1,kz0+0.25,zm-0.15,mats.counter,eDark); box(lowerDyn,cx1,cx1+0.8,4,SLAB_B-1,zm+0.15,kz1-0.25,mats.counter,eDark);
-    box(lowerDyn,cx1+0.8,cx1+1.7,38,50,zm-2.3,zm-1.6,mats.dark,null); box(lowerDyn,cx1+0.8,cx1+1.7,38,50,zm+1.6,zm+2.3,mats.dark,null);
-    n=Math.max(1,Math.round(cx0/19)); w=cx0/n;
-    box(lowerDyn,0,cx0,0,SLAB_B,cz0,cz1,mats.counter,eDark);
-    for(k=0;k<n;k++){a=k*w; box(lowerDyn,a+0.25,a+w-0.25,4,SLAB_B-1,north?fz:fz-0.8,north?fz+0.8:fz,mats.counter,eDark); hx=(k%2?a+1.6:a+w-1.6); box(lowerDyn,hx-0.35,hx+0.35,38,50,north?fz+0.8:fz-1.7,north?fz+1.7:fz-0.8,mats.dark,null);}
-    dim([0,1,fz+d*8],[cx0,1,fz+d*8],'Cabinets '+Math.round(cx0)+'″');
-    dim([cx0,1,fz+d*8],[cx1,1,fz+d*8],'Closet 20″');
-    dim([cx1,1,fz+d*8],[xb,1,fz+d*8],'Landing '+L.LAND+'″');
+  // 24″ deep floor-to-ceiling cabinets along the full length of the west wall
+  (function(){
+    var cw=24, n=Math.max(1,Math.round(W/19)), w=W/n, k, a, hx;
+    box(lowerDyn,0,cw,0,SLAB_B,0,W,mats.counter,eDark);
+    for(k=0;k<n;k++){a=k*w; box(lowerDyn,cw,cw+0.8,4,SLAB_B-1,a+0.25,a+w-0.25,mats.counter,eDark); hx=(k%2?a+1.6:a+w-1.6); box(lowerDyn,cw+0.8,cw+1.7,38,50,hx-0.35,hx+0.35,mats.dark,null);}
   })();
   for(i=5;i<=L.NS;i++){
     var fx0=xb+(i-1)*TR, fx1=xb+i*TR;
