@@ -136,8 +136,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 <h2>Lower level: west wall cabinets</h2>
 <ul><li>Floor-to-ceiling white cabinets, 24″ deep, run the full length of the west wall (142″), with vertical-seam doors about 20″ wide facing the room.</li></ul>
 <h2>Lower level: living and dining</h2>
-<ul><li>Living at the street end: a 55″ TV wall-mounted on the north wall, a long charcoal sofa along the south wall (86″ run) with a small 28″ chaise at the west end, set 20″ clear of the west-wall cabinets, a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit) in front of the sofa, and an armless black corduroy swivel chair with tufting and a chrome five-star base near the chaise, turned toward the coffee table.</li>
-<li>Dining at the east end: a 42″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four armless white molded-plastic bucket chairs on wood dowel legs set on the diagonals and tucked well under the top.</li>
+<ul><li>Living at the street end: a 55″ TV wall-mounted on the north wall, a long charcoal sofa along the south wall (9′ run) with a closed arm at the west end, 10″ off the west-wall cabinets, and a small 28″ chaise at the east end, a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit) in front of the sofa, and an armless black corduroy swivel chair with tufting and a chrome five-star base near the chaise, turned toward the coffee table.</li>
+<li>Dining at the east end: a 42″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four armless white molded-plastic bucket chairs on wood dowel legs set on the diagonals and tucked in close under the top.</li>
 <li>A 36″ walkway stays clear in front of the laundry and the stair landing, and about 33″ stays clear along the east wall to the bedroom hall. Turn on Furniture to see all of it.</li></ul>
 <h2>Couch</h2>
 <ul id="couchSpec"></ul>
@@ -612,15 +612,15 @@ mats.cab=lam(0xf7f5f0);
   var bronze=lam(0x6b5a45);
   // 55" TV wall-mounted on the north wall, centered between the bottom of the stair and the west cabinets
   box(g,44,92,34,62,0.2,1.6,mats.tvb,null); box(g,44.5,91.5,34.5,61.5,1.6,1.7,mats.tvs,null);
-  // long sofa along the south wall (9′ run) with a small 28″ chaise returning north at the west end, 20″ clear of the west cabinets
-  [[47,111],[149,111],[47,139],[149,139],[47,83],[75,83]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(1.1,0.8,4,10),legD); l.position.set(p[0],2,p[1]); g.add(l);});
-  rbox(g,44,152,4,13,108,142,2,fab); rbox(g,44,78,4,13,80,108,2,fab);
-  rbox(g,44,152,13,31,134,142,3,fab);
-  rbox(g,144,152,13,30,108,142,3,fab);
-  rbox(g,44,78,13,22,80,88,2.5,fab);
-  rbox(g,78.5,100.2,13,19,109,141,2.5,fab2,1.5); rbox(g,100.2,121.8,13,19,109,141,2.5,fab2,1.5); rbox(g,121.8,143.5,13,19,109,141,2.5,fab2,1.5);
-  rbox(g,44.5,77.5,13,19,88.5,107,2.5,fab2,1.5);
-  [[110,138,-0.25,'pillowA'],[60,95,0.2,'pillowC']].forEach(function(p){
+  // long sofa along the south wall (9′ run), moved 10″ west: a closed arm at the west end (10″ off the west cabinets) and a small 28″ chaise returning north at the east end
+  [[37,111],[139,111],[37,139],[139,139],[111,83],[139,83]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(1.1,0.8,4,10),legD); l.position.set(p[0],2,p[1]); g.add(l);});
+  rbox(g,34,142,4,13,108,142,2,fab); rbox(g,108,142,4,13,80,108,2,fab);
+  rbox(g,34,142,13,31,134,142,3,fab);
+  rbox(g,34,42,13,30,108,142,3,fab);
+  rbox(g,108,142,13,22,80,88,2.5,fab);
+  rbox(g,42.5,64.2,13,19,109,141,2.5,fab2,1.5); rbox(g,64.2,85.8,13,19,109,141,2.5,fab2,1.5); rbox(g,85.8,107.5,13,19,109,141,2.5,fab2,1.5);
+  rbox(g,108.5,141.5,13,19,88.5,107,2.5,fab2,1.5);
+  [[55,138,-0.25,'pillowA'],[125,95,0.2,'pillowC']].forEach(function(p){
     var pg=new THREE.Group(), ps=new THREE.Group(); pg.position.set(p[0],26,p[1]); pg.rotation.y=Math.PI/2; pg.rotation.z=p[2]; g.add(pg);
     ps.rotation.x=Math.PI/2; pg.add(ps); rbox(ps,-7.5,7.5,-2.4,2.4,-7.5,7.5,5,p[3]==='pillowA'?lam(0x4f7a5a):lam(0xe8e1d1),2);
   });
@@ -653,7 +653,7 @@ mats.cab=lam(0xf7f5f0);
     [[-5,2],[5,2],[0,7],[-5,9],[5,9]].forEach(function(t){var b=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,6),tuft); b.position.set(t[0],19.4,t[1]); c.add(b);});
   })();
   // 42" round dining table, 30" high: white marble top on the same bronze trumpet pedestal as the counter table
-  var cx=172, cz=107, R=21, th=30;
+  var cx=184, cz=108, R=21, th=30;
   var mt=mats.seat.map.clone(); mt.needsUpdate=true; mt.wrapS=mt.wrapT=THREE.RepeatWrapping; mt.repeat.set(2.2,2.2);
   var marble=new THREE.MeshLambertMaterial({map:mt,color:0xffffff});
   var top=new THREE.Mesh(new THREE.CylinderGeometry(R,R,1.5,64),[new THREE.MeshLambertMaterial({color:0xeeece6}),marble,marble]); top.position.set(cx,th-0.75,cz); g.add(top);
@@ -671,7 +671,7 @@ mats.cab=lam(0xf7f5f0);
     });
     var wire=lam(0x2a2a2a); box(c,-8,8,7.6,8,-0.2,0.2,wire,null); box(c,-0.2,0.2,7.6,8,-7.5,7.5,wire,null);
   }
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){bucket(cx+s[0]*18.4,cz+s[1]*18.4);});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){bucket(cx+s[0]*14,cz+s[1]*14);});
   furn(g,n0);
 })();
 // roof and parapet for the whole house, built as one run with no seams; outlines drawn once
