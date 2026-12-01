@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px 32px
 <ul><li>Floor-to-ceiling white cabinets, 24″ deep, run the full length of the west wall (142″), with vertical-seam doors about 20″ wide facing the room.</li></ul>
 <h2>Lower level: living and dining</h2>
 <ul><li>Living at the street end: a 55″ TV wall-mounted on the north wall, a long charcoal sofa along the south wall (86″ run) with a small 28″ chaise at the west end, set 20″ clear of the west-wall cabinets, a carved giltwood coffee table with a cream onyx top and cabriole legs (22″ × 28″, scaled down to fit) in front of the sofa, and an armless black corduroy swivel chair with tufting and a chrome five-star base near the chaise, turned toward the coffee table.</li>
-<li>Dining at the east end: a 54″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four armless white molded-plastic bucket chairs on wood dowel legs set on the diagonals and tucked well under the top.</li>
+<li>Dining at the east end: a 42″ round table, 30″ high, with a white marble top on the same bronze trumpet pedestal as the upstairs counter table, and four armless white molded-plastic bucket chairs on wood dowel legs set on the diagonals and tucked well under the top.</li>
 <li>A 36″ walkway stays clear in front of the laundry and the stair landing, and about 33″ stays clear along the east wall to the bedroom hall. Turn on Furniture to see all of it.</li></ul>
 <h2>Couch</h2>
 <ul id="couchSpec"></ul>
@@ -610,23 +610,23 @@ mats.cab=lam(0xf7f5f0);
   var g=lowerStatic, n0=g.children.length, i;
   var fab=lam(0x5d6063), fab2=lam(0x6a6d70), legD=lam(0x2b2622), cog=lam(0x7a4e33), cog2=lam(0x8a5c3e), oak=lam(0xb8875a), shell=lam(0xf4f4f1);
   var bronze=lam(0x6b5a45);
-  // 55" TV wall-mounted on the north wall
-  box(g,66,114,34,62,0.2,1.6,mats.tvb,null); box(g,66.5,113.5,34.5,61.5,1.6,1.7,mats.tvs,null);
-  // long sofa along the south wall (86″ run) with a small 28″ chaise returning north at the west end, 20″ clear of the west cabinets
-  [[47,111],[127,111],[47,139],[127,139],[47,83],[75,83]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(1.1,0.8,4,10),legD); l.position.set(p[0],2,p[1]); g.add(l);});
-  rbox(g,44,130,4,13,108,142,2,fab); rbox(g,44,78,4,13,80,108,2,fab);
-  rbox(g,44,130,13,31,134,142,3,fab);
-  rbox(g,122,130,13,30,108,142,3,fab);
+  // 55" TV wall-mounted on the north wall, centered between the bottom of the stair and the west cabinets
+  box(g,44,92,34,62,0.2,1.6,mats.tvb,null); box(g,44.5,91.5,34.5,61.5,1.6,1.7,mats.tvs,null);
+  // long sofa along the south wall (9′ run) with a small 28″ chaise returning north at the west end, 20″ clear of the west cabinets
+  [[47,111],[149,111],[47,139],[149,139],[47,83],[75,83]].forEach(function(p){var l=new THREE.Mesh(new THREE.CylinderGeometry(1.1,0.8,4,10),legD); l.position.set(p[0],2,p[1]); g.add(l);});
+  rbox(g,44,152,4,13,108,142,2,fab); rbox(g,44,78,4,13,80,108,2,fab);
+  rbox(g,44,152,13,31,134,142,3,fab);
+  rbox(g,144,152,13,30,108,142,3,fab);
   rbox(g,44,78,13,22,80,88,2.5,fab);
-  rbox(g,78.5,100,13,19,109,141,2.5,fab2,1.5); rbox(g,100.5,121.5,13,19,109,141,2.5,fab2,1.5);
+  rbox(g,78.5,100.2,13,19,109,141,2.5,fab2,1.5); rbox(g,100.2,121.8,13,19,109,141,2.5,fab2,1.5); rbox(g,121.8,143.5,13,19,109,141,2.5,fab2,1.5);
   rbox(g,44.5,77.5,13,19,88.5,107,2.5,fab2,1.5);
-  [[90,138,-0.25,'pillowA'],[60,95,0.2,'pillowC']].forEach(function(p){
+  [[110,138,-0.25,'pillowA'],[60,95,0.2,'pillowC']].forEach(function(p){
     var pg=new THREE.Group(), ps=new THREE.Group(); pg.position.set(p[0],26,p[1]); pg.rotation.y=Math.PI/2; pg.rotation.z=p[2]; g.add(pg);
     ps.rotation.x=Math.PI/2; pg.add(ps); rbox(ps,-7.5,7.5,-2.4,2.4,-7.5,7.5,5,p[3]==='pillowA'?lam(0x4f7a5a):lam(0xe8e1d1),2);
   });
   // coffee table: carved giltwood with a cream onyx top, cabriole legs with scroll feet, a cream center panel on the long aprons
   (function(){
-    var x0=89, x1=111, z0=78, z1=106, gilt=lam(0xc29a5c), gilt2=lam(0x9c7a45), cream=lam(0xece2cf);
+    var x0=86, x1=114, z0=81, z1=103, gilt=lam(0xc29a5c), gilt2=lam(0x9c7a45), cream=lam(0xece2cf);
     var om=new THREE.MeshLambertMaterial({map:mats.seat.map,color:0xf3e2c4});
     rbox(g,x0,x1,16,17.4,z0,z1,1.2,om,0.5);
     rbox(g,x0+0.6,x1-0.6,14.6,16,z0+0.6,z1-0.6,1,gilt,0.5);
@@ -652,8 +652,8 @@ mats.cab=lam(0xf7f5f0);
     [[-4.5,8],[4.5,8],[-4.5,15],[4.5,15]].forEach(function(t){var b=new THREE.Mesh(new THREE.SphereGeometry(0.6,8,6),tuft); b.position.set(t[0],t[1],3.1); bk.add(b);});
     [[-5,2],[5,2],[0,7],[-5,9],[5,9]].forEach(function(t){var b=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,6),tuft); b.position.set(t[0],19.4,t[1]); c.add(b);});
   })();
-  // 54" round dining table, 30" high: white marble top on the same bronze trumpet pedestal as the counter table
-  var cx=172, cz=107, R=27, th=30;
+  // 42" round dining table, 30" high: white marble top on the same bronze trumpet pedestal as the counter table
+  var cx=172, cz=107, R=21, th=30;
   var mt=mats.seat.map.clone(); mt.needsUpdate=true; mt.wrapS=mt.wrapT=THREE.RepeatWrapping; mt.repeat.set(2.2,2.2);
   var marble=new THREE.MeshLambertMaterial({map:mt,color:0xffffff});
   var top=new THREE.Mesh(new THREE.CylinderGeometry(R,R,1.5,64),[new THREE.MeshLambertMaterial({color:0xeeece6}),marble,marble]); top.position.set(cx,th-0.75,cz); g.add(top);
@@ -790,7 +790,7 @@ function buildDynamic(){
     floorBox(lowerDyn,tx0,tx1,i*R-1.5,i*R,z0,z1,ws,eStair);          // dark wood tread
     box(lowerDyn,tx0,tx0+0.75,(i-1)*R,i*R-1.5,z0,z1,mats.counter,eStair);      // white riser
   }
-  // closet under the flight: white stepped doors where it is low, then a washer and dryer
+  // closet under the flight: white stepped doors where it is low, then cabinets where the washer and dryer used to be
   var fz0=north?z1-0.8:z0, fz1=north?z1:z0+0.8, az0=north?z1-24:z0+0.3, az1=north?z1-0.3:z0+24;
   var sb=function(k){return k*R-1.5;};
   [[1,2],[3,4]].forEach(function(pr){
@@ -799,22 +799,12 @@ function buildDynamic(){
     var hx=b-2, hy=(pr[0]===1)?8:18;
     box(lowerDyn,hx-0.35,hx+0.35,hy,hy+6,fz1,fz1+0.8,mats.rail,null);
   });
-  var wx0=xb+4*TR+2;
-  [[wx0,'Washer'],[wx0+24,'Dryer']].forEach(function(u,ui){
-    var ux=u[0], uc=ux+12, uzc=north?az1:az0;
-    if(ux+24>xb+L.NS*TR) return;
-    box(lowerDyn,ux+0.3,ux+23.7,0,34,az0,az1,mats.appl,eDark);
-    box(lowerDyn,ux+0.3,ux+23.7,28.5,34,north?az1:az0-0.4,north?az1+0.4:az0,mats.applDark,null);
-    var rg=new THREE.Mesh(new THREE.CylinderGeometry(8,8,0.8,28),mats.applChrome); rg.rotation.x=Math.PI/2; rg.position.set(uc,14,north?az1+0.2:az0-0.2); lowerDyn.add(rg);
-    var gl=new THREE.Mesh(new THREE.CylinderGeometry(6,6,0.9,28),mats.applGlass); gl.rotation.x=Math.PI/2; gl.position.set(uc,14,north?az1+0.3:az0-0.3); lowerDyn.add(gl);
-    dimG.add(sprite(u[1],uc,40,north?az1+4:az0-4));
-    // white cabinet doors flush with the appliance's room-facing front, a pair that meets in the middle
-    var frf=north?az0:az1, dz0=north?frf-0.8:frf, dz1=north?frf:frf+0.8, hz0=north?dz0-0.7:dz1, hz1=north?dz0:dz1+0.7;
-    box(lowerDyn,ux+0.2,uc-0.15,0.2,34.6,dz0,dz1,mats.counter,eDark); box(lowerDyn,uc+0.15,ux+23.8,0.2,34.6,dz0,dz1,mats.counter,eDark);
-    box(lowerDyn,uc-2.3,uc-1.6,22,30,hz0,hz1,mats.dark,null); box(lowerDyn,uc+1.6,uc+2.3,22,30,hz0,hz1,mats.dark,null);
-  });
-  var wend=wx0+48;
-  if(wend<xb+L.NS*TR&&xb+L.NS*TR-wend<8) box(lowerDyn,wend,xb+L.NS*TR,0,34,az0,az1,mats.counter,eDark);
+  // the washer/dryer bay is now cabinets too, matching the closet doors next to it
+  (function(){
+    var wx0=xb+4*TR+2, wx1=Math.min(wx0+48,xb+L.NS*TR), n=Math.max(1,Math.round((wx1-wx0)/24)), w=(wx1-wx0)/n, k, a, uc, frf=north?az0:az1, dz0=north?frf-0.8:frf, dz1=north?frf:frf+0.8, hz0=north?dz0-0.7:dz1, hz1=north?dz0:dz1+0.7;
+    box(lowerDyn,wx0,wx1,0,34,az0,az1,mats.counter,eDark);
+    for(k=0;k<n;k++){a=wx0+k*w; uc=a+w/2; box(lowerDyn,a+0.2,uc-0.15,0.2,34.6,dz0,dz1,mats.counter,eDark); box(lowerDyn,uc+0.15,a+w-0.2,0.2,34.6,dz0,dz1,mats.counter,eDark); box(lowerDyn,uc-2.3,uc-1.6,22,30,hz0,hz1,mats.dark,null); box(lowerDyn,uc+1.6,uc+2.3,22,30,hz0,hz1,mats.dark,null);}
+  })();
   // 24″ deep floor-to-ceiling cabinets along the full length of the west wall
   (function(){
     var cw=24, n=Math.max(1,Math.round(W/19)), w=W/n, k, a, hx;
@@ -987,7 +977,7 @@ function buildDynamic(){
   document.getElementById('codeTitle').textContent=ut?'Stair to code (Utah-amended IRC R311.7, which Park City follows)':'Stair to national IRC R311.7 (for comparison)';
   s.innerHTML='<li>14 risers at '+R.toFixed(2)+'″ (max '+(ut?'8″':'7¾″')+') over 9′0″ floor to floor</li>'+
     '<li>'+(L.wind?'10 straight treads':'13 treads')+' at '+L.TR+'″ (min '+(ut?'9″':'10″')+'), so the '+(L.wind?'straight ':'')+'run is '+L.RUN+'″'+(ut?'. Nosing of ¾″ to 1¼″ is required because treads are under 10″.':'')+'</li>'+
-    '<li>Treads are dark wood to match the floors, risers and the winder base are white. Under the flight: a white closet with two stepped doors where it is low, then a 24″ compact washer and dryer side by side behind white cabinet doors (a pair in front of each machine) with a white cabinet fascia above them.</li>'+
+    '<li>Treads are dark wood to match the floors, risers and the winder base are white. Under the flight: a white closet with two stepped doors where it is low, then white cabinets (two 24″ doors) where the washer and dryer used to be.</li>'+
     '<li>Riser and tread variation within the flight: 3/8″ max</li>'+
     '<li>'+L.WID+'″ wide (min 36″), handrail 36″ high (34 to 38″ allowed)</li>'+
     (diag
