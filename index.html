@@ -59,20 +59,38 @@ header{order:0;padding:14px 52px 0}
 .mark{font-size:20px;letter-spacing:.16em;padding-left:.16em}
 #bigText{top:10px;right:10px}
 .sub{font-size:12px}
-.links{order:1;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;margin:12px 0 0;padding:8px 12px;max-width:none}
+.links{order:1;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;margin:12px 0 0;padding:2px 12px;max-width:none}
 .links::-webkit-scrollbar{display:none}
-.links a{flex:none;white-space:nowrap;border:1px solid var(--line);padding:9px 12px;line-height:1}
+.links a{flex:none;white-space:nowrap}
 .ctx{order:2;margin:8px 12px 0}
 #view{order:3;margin:10px 0 0;height:58vh;height:min(58svh,560px);min-height:300px}
 .bar{order:4;display:block;padding:10px 0 0}
 .grp{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 12px}
 .grp::-webkit-scrollbar{display:none}
-.grp b{flex:none;width:50px;margin-right:2px}
-.grp button{flex:none;padding:10px 12px}
+.grp b{width:58px}
+.grp button{flex:none;padding:10px 14px}
 main{order:5;width:100%;padding:12px 12px 32px}
 .how{margin:12px 0 0}
 footer{order:6}
 }
+
+/* rounded pill buttons */
+button{border-radius:999px;border:0;background:rgba(0,0,0,.05);font-size:13px;letter-spacing:.02em;text-transform:none;padding:9px 15px;transition:background .15s}
+button:hover{background:rgba(0,0,0,.09)}
+button[aria-pressed="true"],button[aria-pressed="true"]:hover{background:var(--fg);color:var(--bg)}
+@media (prefers-color-scheme:dark){button{background:rgba(255,255,255,.08)}button:hover{background:rgba(255,255,255,.14)}}
+#bigText{padding:7px 11px;font-size:13px}
+.grp b{text-transform:none;letter-spacing:.02em;font-size:12px;font-weight:400;flex:none;margin-right:2px}
+.grp{gap:6px}
+.links{border:0;gap:8px;padding:4px 16px;margin-top:14px}
+.links a,.tools a{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 15px;line-height:1.2}
+.links a:hover,.links a:focus,.tools a:hover,.tools a:focus{border-color:var(--fg)}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 0}
+.tools a[aria-expanded="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#how>summary,#notes>summary{display:none}
+#how:not([open]),#notes:not([open]){display:none}
+#how,#notes{border-top:1px solid var(--line)}
+.how summary{letter-spacing:.14em}
 .tape{position:absolute;transform:translate(-50%,-140%);background:#fff;color:#1F1F1D;font:500 13px/1.2 var(--sans);padding:3px 9px;border:1.5px solid #9B2F24;box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap}
 .tape.live{opacity:.8}
 </style>
@@ -86,55 +104,54 @@ footer{order:6}
 <p class="sub">A working 3D sketch of the top floor and the lower level.</p>
 </header>
 <nav class="links">
-<a href="https://www.google.com/maps/place/528+Park+Ave,+Park+City,+UT+84060" target="_blank" rel="noopener">Map <span>↗</span></a>
-<a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=528+Park+Ave,+Park+City,+UT+84060" target="_blank" rel="noopener">Street view <span>↗</span></a>
-<a href="https://www.expedia.com/Old-Town-Hideaway%253A-Walk-to-Lift-%2526-Main-Street.h112012690.Hotel-Information" target="_blank" rel="noopener">Current photos <span>↗</span></a>
-<a href="kitchen-eye.jpg" target="_blank" rel="noopener">Kitchen rendering <span>↗</span></a>
-<a href="kitchen.jpg" target="_blank" rel="noopener">Kitchen from above <span>↗</span></a>
-<a href="#how" data-open="how">How to use</a>
-<a href="#notes" data-open="notes">Notes</a>
+<a href="https://www.google.com/maps/place/528+Park+Ave,+Park+City,+UT+84060" target="_blank" rel="noopener">Map</a>
+<a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=528+Park+Ave,+Park+City,+UT+84060" target="_blank" rel="noopener">Street view</a>
+<a href="https://www.expedia.com/Old-Town-Hideaway%253A-Walk-to-Lift-%2526-Main-Street.h112012690.Hotel-Information" target="_blank" rel="noopener">Photos</a>
+<a href="kitchen-eye.jpg" target="_blank" rel="noopener">Kitchen</a>
+<a href="kitchen.jpg" target="_blank" rel="noopener">Kitchen from above</a>
 </nav>
 <p class="ctx">A short walk to <a href="https://www.google.com/maps/search/?api=1&amp;query=Main+Street,+Park+City,+UT" target="_blank" rel="noopener">Main Street</a>, the <a href="https://www.google.com/maps/search/?api=1&amp;query=Town+Lift+Plaza,+825+Main+St,+Park+City,+UT" target="_blank" rel="noopener">Town Lift</a> and the <a href="https://www.google.com/maps/search/?api=1&amp;query=Washington+School+House+Hotel,+543+Park+Ave,+Park+City,+UT" target="_blank" rel="noopener">Washington School House</a>.</p>
 
 <div class="bar">
 <div class="grp"><b>View</b>
-<button data-view="iso" aria-pressed="true">3D (from SE)</button>
-<button data-view="plan" aria-pressed="false">Plan</button>
-<button data-view="north" aria-pressed="false">Looking north</button>
-<button data-view="west" aria-pressed="false">Street (west)</button>
+<button data-view="iso" aria-pressed="true">3D</button>
+<button data-view="plan" aria-pressed="false">Floor plan</button>
+<button data-view="north" aria-pressed="false">Facing north</button>
+<button data-view="west" aria-pressed="false">From the street</button>
 </div>
-<div class="grp"><b>Level</b>
+<div class="grp"><b>Floors</b>
 <button data-level="both" aria-pressed="true">Both</button>
-<button data-level="top" aria-pressed="false">Top</button>
+<button data-level="top" aria-pressed="false">Upper</button>
 <button data-level="lower" aria-pressed="false">Lower</button>
 </div>
 <div class="grp"><b>Walls</b>
-<button data-walls="ghost" aria-pressed="false">Ghost</button>
-<button data-walls="solid" aria-pressed="true">Solid</button>
-<button data-tog="seGhost" aria-pressed="true">South + east ghost</button>
+<button data-walls="solid" aria-pressed="false">Solid</button>
+<button data-walls="cut" aria-pressed="true">Cutaway</button>
+<button data-walls="ghost" aria-pressed="false">See-through</button>
 </div>
-<div class="grp"><b>Tape</b>
-<button data-tog="measure" aria-pressed="false">Measure</button>
-<button data-tog="snap" aria-pressed="true">Straight lines</button>
+<div class="grp"><b>Measure</b>
+<button data-tog="measure" aria-pressed="false">Tape</button>
+<button data-tog="snap" aria-pressed="true">Snap straight</button>
 <button data-tape="clear">Clear</button>
 </div>
 <div class="grp"><b>Show</b>
 <button data-tog="roof" aria-pressed="false">Roof</button>
 <button data-tog="ground" aria-pressed="true">Ground</button>
-<button data-tog="hr" aria-pressed="false">Headroom plane</button>
+<button data-tog="hr" aria-pressed="false">Headroom</button>
 <button data-tog="furn" aria-pressed="false">Furniture</button>
 </div>
 </div>
 <div id="view"><div class="hint">drag: orbit, two fingers: pan, pinch: zoom</div></div>
 <main>
+<div class="tools"><a href="#how" data-open="how" aria-expanded="false" aria-controls="how">How to use</a><a href="#notes" data-open="notes" aria-expanded="false" aria-controls="notes">Notes &amp; measurements</a></div>
 <details class="how" id="how"><summary>How to use this sketch</summary>
 <ul>
-<li><b>Move around:</b> drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom.</li>
-<li><b>View:</b> jump to a preset angle: 3D from the southeast, Plan (straight down), Looking north, or Street (from the west, Park Ave side).</li>
-<li><b>Level:</b> show both floors, only the top floor, or only the lower floor.</li>
-<li><b>Walls:</b> Ghost makes every wall see-through, Solid shows them all. South + east ghost keeps just the two walls facing the default camera see-through so you can look inside.</li>
-<li><b>Tape:</b> turn on Measure, then click two surfaces to measure between them. Straight lines snaps the measurement to the main direction (wall to wall, floor to ceiling); turn it off to measure diagonally. Clear removes all measurements. Measurements are in feet and inches, to the nearest ¼″.</li>
-<li><b>Show:</b> Roof adds the roof, Ground shows the sloping site, Headroom plane shows the red 6′8″ clearance line over the stair, and Furniture adds the movable furniture (off shows only the built-ins).</li>
+<li><b>Move around:</b> drag to orbit, two fingers or right-drag to pan, pinch or scroll to zoom.</li>
+<li><b>View:</b> jump to a preset angle: 3D (from the southeast), Floor plan (straight down), Facing north, or From the street (the Park Ave side).</li>
+<li><b>Floors:</b> show both floors, only the upper floor, or only the lower floor.</li>
+<li><b>Walls:</b> Solid shows every wall. Cutaway makes the south and east walls, the two facing you in the 3D view, see-through so you can look inside. See-through makes every wall see-through.</li>
+<li><b>Measure:</b> turn on Tape, then tap two surfaces to measure between them. Snap straight keeps the line square to the room (wall to wall, floor to ceiling); turn it off to measure on a diagonal. Clear removes all measurements. Measurements are in feet and inches, to the nearest ¼″.</li>
+<li><b>Show:</b> Roof adds the roof, Ground shows the sloping site, Headroom shows the red 6′8″ clearance line over the stair, and Furniture adds the movable furniture (off shows only the built-ins).</li>
 </ul></details>
 <details class="how" id="notes"><summary>Measurements &amp; notes</summary>
 <div class="note" id="warn"></div>
@@ -185,7 +202,7 @@ footer{order:6}
 </details>
 </main>
 <footer>528 PARK AVENUE · PARK CITY, UTAH</footer>
-<script>document.querySelectorAll("[data-open]").forEach(function(a){a.addEventListener("click",function(){var d=document.getElementById(a.getAttribute("data-open"));if(d)d.open=true;});});</script>
+<script>document.querySelectorAll("[data-open]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var d=document.getElementById(a.getAttribute("data-open"));if(!d)return;d.open=!d.open;a.setAttribute("aria-expanded",d.open?"true":"false");if(d.open)d.scrollIntoView({behavior:"smooth",block:"start"});});});</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1068,7 +1085,7 @@ function pressed(sel,attr,val){
 }
 document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-view');setView(k);pressed('[data-view]','data-view',k);});});
 document.querySelectorAll('[data-level]').forEach(function(b){b.addEventListener('click',function(){state.level=b.getAttribute('data-level');pressed('[data-level]','data-level',state.level);applyVis();});});
-document.querySelectorAll('[data-walls]').forEach(function(b){b.addEventListener('click',function(){state.walls=b.getAttribute('data-walls');pressed('[data-walls]','data-walls',state.walls);applyMaterial();});});
+document.querySelectorAll('[data-walls]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-walls');state.walls=(v==='ghost'?'ghost':'solid');state.seGhost=(v==='cut');pressed('[data-walls]','data-walls',v);applyMaterial();});});
 document.querySelectorAll('[data-stair]').forEach(function(b){b.addEventListener('click',function(){state.stair=b.getAttribute('data-stair');pressed('[data-stair]','data-stair',state.stair);buildDynamic();});});
 document.querySelectorAll('[data-code]').forEach(function(b){b.addEventListener('click',function(){state.code=b.getAttribute('data-code');pressed('[data-code]','data-code',state.code);buildDynamic();});});
 document.querySelectorAll('[data-type]').forEach(function(b){b.addEventListener('click',function(){state.type=b.getAttribute('data-type');if(state.type==='winder'){state.stair='north';pressed('[data-stair]','data-stair','north');}pressed('[data-type]','data-type',state.type);buildDynamic();});});
