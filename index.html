@@ -568,7 +568,7 @@ box(topStatic,WX0-1.5,WX1+1.5,SILL_Y-2.5,SILL_Y,-T-2.5,-T,mats.sill,eSill); // n
 mats.cab=lam(0xf7f5f0);
 (function(){
   var cx0=32+3, cx1=WX0-3, cy0=SLAB_T+36, h3=(CEIL-cy0)/3, xm=(cx0+cx1)/2, t, y;
-  for(t=0;t<3;t++){
+  for(t=1;t<3;t++){ // top two tiers only, leaving the wall open above the counter
     y=cy0+t*h3;
     box(topStatic,cx0,xm-0.3,y,y+h3,0,10,mats.cab,eDark);
     box(topStatic,xm+0.3,cx1,y,y+h3,0,10,mats.cab,eDark);
@@ -1041,7 +1041,7 @@ function buildDynamic(){
     '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop 52″ from the west end (24″ × 20″), both toward the room side as in your sketch</li>'+
     '<li>Finishes: white walls (the north wall has a light brown veneer that stops at the end of the counter, 118″), white cabinets, dark wood floor upstairs and slate floor downstairs, and a counter, north wall veneer (1½″) and the two window sills by the counter in a Taj Mahal-style quartzite: a warm cream with soft gold-gray veining and light speckle, drawn as a texture rather than a scan, so the veins stretch a little on the long faces.</li>'+
     '<li>Open shelves: 3 live-edge walnut-toned floating shelves from 2″ off the west wall right up against the cabinet stack, a full 10″ deep for most of the run with a rounded end that sweeps back to the wall so the street window stays clear</li>'+
-    '<li>Wall cabinets: a stack from the counter up to the ceiling, 39″ wide and 10″ deep off the north wall, from 3″ past the sink edge to 3″ before the window (3 tiers of 2 doors, drawn as a first pass)</li>'+
+    '<li>Upper cabinets: hung 21″ above the counter and running up to the ceiling, 39″ wide and 10″ deep off the north wall, from 3″ past the sink edge to 3″ before the window (2 tiers of 2 doors, drawn as a first pass)</li>'+
     '<li>Window in the north wall at the east end of the counter run (counter is now '+CLEN+'″, '+(CLEN-WX1)+'″ past the window), with a '+(WX1-WX0)+'″ × 10″ sill 34″ high (2″ below the counter top). The glass sits on the sill, 10″ in from the counter edge, toward the outside face.</li>'+
     (cl>=CLEN?'':'<li>The counter stops at '+cl+'″, so only the first '+Math.max(0,cl-WX0)+'″ of the window run sits above it. The rest looks out over the stair opening.</li>');
   var w=document.getElementById('warn');
