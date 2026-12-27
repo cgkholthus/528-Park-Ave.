@@ -155,7 +155,7 @@ button[aria-pressed="true"],button[aria-pressed="true"]:hover{background:var(--f
 </ul></details>
 <details class="how" id="notes"><summary>Measurements &amp; notes</summary>
 <h2 id="todoTitle">To add</h2>
-<ul id="todoSpec"><li>Ski locker: add a ski locker in the space behind the dishwasher, oven and drawers, opened from the stairs.</li></ul>
+<ul id="todoSpec"><li>Ski locker: add a ski locker in the space behind the dishwasher, trash drawer and drawers, opened from the stairs.</li></ul>
 <div class="note" id="warn"></div>
 <h2 id="codeTitle">Stair to code</h2>
 <ul id="stairSpec"></ul>
@@ -959,14 +959,10 @@ function buildDynamic(){
   front(8.2,19.9,fy0,cb-6.6); front(20.1,31.8,fy0,cb-6.6);
   handle(20,8,cb-3.2); handle(19.2,0.9,cb-10); handle(20.8,0.9,cb-10);
   front(32.2,49.8,fy0,fy1); handle(41,10,fy1-2.2);                     // 18″ panel-ready dishwasher, one full-height cabinet panel
-  front(50,52,fy0,fy1);                                                // 2″ filler to the oven
-  // oven under the cooktop
-  front(52,76,fy0,fy1,mats.steel);
-  if(76<=cl){
-    box(topDyn,54.5,73.5,fy0+3,fy1-8,FZ1,FZ1+0.2,mats.glassD,null);
-    box(topDyn,54,74,fy1-3.2,fy1-2.4,FZ1,hz1+0.6,mats.dark,null);
-    [57,62,67,72].forEach(function(kx){var kn=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,0.8,12),mats.dark); kn.rotation.x=Math.PI/2; kn.position.set(kx,fy1-5.2,FZ1+0.4); topDyn.add(kn);});
-  }
+  front(50,52,fy0,fy1);                                                // 2″ filler
+  // under the cooktop (the oven moved to the Wolf column on the south wall): a shallow drawer over a pull-out trash drawer
+  front(52.2,75.8,cb-6.2,fy1); handle(64,10,cb-3.2);
+  front(52.2,75.8,fy0,cb-6.6); handle(64,10,cb-8.8);
   stack(76,97,3); stack(97,118,3);                                     // more drawers east of the stove
   if(!mats.couch){mats.couch=lam(0x6b4a38);mats.couch2=lam(0x7d5a46);mats.pillowA=lam(0x4f7a5a);mats.pillowB=lam(0x356348);mats.pillowC=lam(0xe8e1d1);mats.legWood=lam(0x2e2018);}
   var kx0=CLEN, kx1=L.o1, kz0=north?37.75:71.25, kz1=kz0+34;
@@ -1059,7 +1055,7 @@ function buildDynamic(){
   var c=document.getElementById('counterSpec');
   c.innerHTML='<li>'+cl+'″ long × 38″ deep × 36″ high along the north wall from the west wall</li>'+
     (notch?'<li>Cantilever: the last '+Math.round(cl-xB)+'″ floats over the stair, fixed to the wall (needs an engineer). Its underside is cut along the red plane and ends '+(yh(cl)-SLAB_T).toFixed(1)+'″ above the floor. Doors and toe kick stay on the room side.</li>':'')+
-    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, a 24″ oven under the cooktop, then two 21″ drawer banks to the east end. Toe kick stays on all of it.</li>'+
+    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, a 24″ pull-out trash drawer with a shallow drawer above it under the cooktop, then two 21″ drawer banks to the east end. Toe kick stays on all of it.</li>'+
     '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop 52″ from the west end (24″ × 20″), both toward the room side as in your sketch</li>'+
     '<li>Finishes: white walls (the north wall has a light brown veneer that stops at the end of the counter, 118″), white cabinets, dark wood floor upstairs and slate floor downstairs, and a counter, north wall veneer (1½″) and the two window sills by the counter in a Taj Mahal-style quartzite: a warm cream with soft gold-gray veining and light speckle, drawn as a texture rather than a scan, so the veins stretch a little on the long faces.</li>'+
     '<li>Open shelves: 3 live-edge walnut-toned floating shelves from 2″ off the west wall right up against the cabinet stack, a full 10″ deep for most of the run with a rounded end that sweeps back to the wall so the street window stays clear</li>'+
