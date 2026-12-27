@@ -210,7 +210,7 @@ button[aria-pressed="true"],button[aria-pressed="true"]:hover{background:var(--f
 <script>
 (function(){
 var W=142, LX=238, T=12, TE=6; // TE: the wall between the living room and the bath, 6″ as on the floor plan
-var CLEN=118, WX0=77, WX1=112, SILL_Y=142;
+var CLEN=118, CD=36, WX0=77, WX1=112, SILL_Y=142; // CD: counter depth off the north wall
 var SWIN=[[60,121],[193,248.5]]; // x from the west wall: window 1 starts where the fridge column ends
 var NW2=[165.5,200.5]; // second north window, 35″ wide, centred at 183″ where the floor plan puts it
 var HOZ0=106, HOH=188; // hall opening in the east wall: z 106 to 142 (36″ wide, at the south end), 80″ above the floor (y 188)
@@ -851,7 +851,16 @@ function buildDynamic(){
   var zs=north?z1:z0;
   var ox=diag?xB:L.o0;
   var gx0=(diag&&north)?Math.max(cl,xB):Math.min(ox,cl), gt=5/32;
-  box(topDyn,gx0,L.o1,SLAB_T,SLAB_T+36,zs+1-gt,zs+1+gt,mats.rust,null);
+  // guard: a 5/16″ rusted steel plate bolted to the inside face of the opening (the floor framing), 36″ above the floor and 10″ below it,
+  // with exposed hex bolts through the plate into the floor joist
+  var GD=10, pz0=north?zs-2*gt:zs, pz1=pz0+2*gt, bz=north?pz0-0.25:pz1+0.25;
+  box(topDyn,gx0,L.o1,SLAB_T-GD,SLAB_T+36,pz0,pz1,mats.rust,null);
+  (function(){
+    var n=Math.max(2,Math.round((L.o1-gx0-8)/16)+1), sp=(L.o1-gx0-8)/(n-1), k;
+    for(k=0;k<n;k++)[SLAB_T-3,SLAB_T-7].forEach(function(by){
+      var b=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,0.5,6),mats.dark); b.rotation.x=Math.PI/2; b.position.set(gx0+4+k*sp,by,bz); topDyn.add(b);
+    });
+  })();
   var i;
   var ws=mats.woodSide;
   for(i=1;i<=L.NS;i++){
@@ -904,36 +913,36 @@ function buildDynamic(){
   var notch=diag&&north&&cl>xB;
   var sinkBody=function(X1){ // cabinet body, with the basin cut out of its top
     var BYb=SLAB_T+36-10;
-    box(topDyn,0,8,SLAB_T,cb,0,38,mats.counter,eDark);
-    box(topDyn,32,X1,SLAB_T,cb,0,38,mats.counter,eDark);
-    box(topDyn,8,32,SLAB_T,BYb,0,38,mats.counter,eDark);
-    box(topDyn,8,32,BYb,cb,0,19,mats.counter,eDark);
-    box(topDyn,8,32,BYb,cb,35.3,38,mats.counter,eDark);
+    box(topDyn,0,8,SLAB_T,cb,0,CD,mats.counter,eDark);
+    box(topDyn,32,X1,SLAB_T,cb,0,CD,mats.counter,eDark);
+    box(topDyn,8,32,SLAB_T,BYb,0,CD,mats.counter,eDark);
+    box(topDyn,8,32,BYb,cb,0,CD-19,mats.counter,eDark);
+    box(topDyn,8,32,BYb,cb,CD-2.7,CD,mats.counter,eDark);
   };
   if(notch){
     sinkBody(xB);
-    box(topDyn,xB,cl,SLAB_T,cb,L.WID,38,mats.counter,eDark);
+    if(CD>L.WID) box(topDyn,xB,cl,SLAB_T,cb,L.WID,CD,mats.counter,eDark);
     prism(topDyn,[[xB,SLAB_T],[cl,yh(cl)],[cl,cb],[xB,cb]],0,L.WID,mats.counter,eDark);
   }else{
     sinkBody(cl);
   }
   // countertop with the sink opening cut out
-  box(topDyn,0,8,cb,SLAB_T+36,0,38,mats.top,eDark);
-  box(topDyn,32,cl,cb,SLAB_T+36,0,38,mats.top,eDark);
-  box(topDyn,8,32,cb,SLAB_T+36,0,19,mats.top,eDark);
-  box(topDyn,8,32,cb,SLAB_T+36,35.3,38,mats.top,eDark);
+  box(topDyn,0,8,cb,SLAB_T+36,0,CD,mats.top,eDark);
+  box(topDyn,32,cl,cb,SLAB_T+36,0,CD,mats.top,eDark);
+  box(topDyn,8,32,cb,SLAB_T+36,0,CD-19,mats.top,eDark);
+  box(topDyn,8,32,cb,SLAB_T+36,CD-2.7,CD,mats.top,eDark);
   // basin 10″ deep: liner floor and four walls
   var BY=SLAB_T+36-10;
-  box(topDyn,8,32,BY,BY+0.4,19,35.3,mats.dark,null);
-  box(topDyn,8,8.4,BY,SLAB_T+36.01,19,35.3,mats.dark,null);
-  box(topDyn,31.6,32,BY,SLAB_T+36.01,19,35.3,mats.dark,null);
-  box(topDyn,8,32,BY,SLAB_T+36.01,19,19.4,mats.dark,null);
-  box(topDyn,8,32,BY,SLAB_T+36.01,34.9,35.3,mats.dark,null);
+  box(topDyn,8,32,BY,BY+0.4,CD-19,CD-2.7,mats.dark,null);
+  box(topDyn,8,8.4,BY,SLAB_T+36.01,CD-19,CD-2.7,mats.dark,null);
+  box(topDyn,31.6,32,BY,SLAB_T+36.01,CD-19,CD-2.7,mats.dark,null);
+  box(topDyn,8,32,BY,SLAB_T+36.01,CD-19,CD-18.6,mats.dark,null);
+  box(topDyn,8,32,BY,SLAB_T+36.01,CD-3.1,CD-2.7,mats.dark,null);
   var dr=new THREE.Mesh(new THREE.RingGeometry(0.7,1.5,20),new THREE.MeshBasicMaterial({color:0x777777,side:THREE.DoubleSide}));
-  dr.rotation.x=-Math.PI/2; dr.position.set(20,BY+0.5,27); topDyn.add(dr);
-  // base cabinet fronts on the room side (z 38 to 38.8)
+  dr.rotation.x=-Math.PI/2; dr.position.set(20,BY+0.5,CD-11); topDyn.add(dr);
+  // base cabinet fronts on the room side (z CD to CD+0.8)
   if(!mats.steel){mats.steel=lam(0xb9bdc1);mats.glassD=lam(0x1c1f22);}
-  var fy0=SLAB_T+4, fy1=cb-0.3, FZ0=38, FZ1=38.8, hz1=39.6;
+  var fy0=SLAB_T+4, fy1=cb-0.3, FZ0=CD, FZ1=CD+0.8, hz1=CD+1.6;
   var uy=function(x){return (notch&&x>xB)?SLAB_T+(x-xB)*(yh(cl)-SLAB_T)/(cl-xB):SLAB_T;};
   var front=function(x0,x1,y0,y1,mat){
     x1=Math.min(x1,cl); if(x1-x0<0.5) return false;
@@ -965,7 +974,7 @@ function buildDynamic(){
   front(52.2,75.8,fy0,cb-6.6); handle(64,10,cb-8.8);
   stack(76,97,3); stack(97,118,3);                                     // more drawers east of the stove
   if(!mats.couch){mats.couch=lam(0x6b4a38);mats.couch2=lam(0x7d5a46);mats.pillowA=lam(0x4f7a5a);mats.pillowB=lam(0x356348);mats.pillowC=lam(0xe8e1d1);mats.legWood=lam(0x2e2018);}
-  var kx0=CLEN, kx1=L.o1, kz0=north?37.75:71.25, kz1=kz0+34;
+  var kx0=CLEN, kx1=L.o1, kz0=north?L.WID+0.1:W-L.WID-34.1, kz1=kz0+34; // back against the guard, which now sits on the opening face
   var back0=north?kz0:kz1-8, back1=north?kz0+8:kz1, seat0=north?kz0+8:kz0, seat1=north?kz1:kz1-8, ky=SLAB_T+4;
   var bz0=north?kz0:kz1-9, bz1=north?kz0+9:kz1, sz0=north?kz0+9:kz0, sz1=north?kz1:kz1-9, sgn=north?-1:1;
   var fn0=topDyn.children.length;
@@ -993,10 +1002,10 @@ function buildDynamic(){
   dim([LX-14,SLAB_T+1,HOZ0],[LX-14,SLAB_T+1,W],'Hall opening 36″');
   dim([kx0,SLAB_T+1,north?kz1+8:kz0-8],[kx1,SLAB_T+1,north?kz1+8:kz0-8],'Couch '+Math.round(kx1-kx0)+'″ × 34″');
   document.getElementById('couchSpec').innerHTML='<li>34″ deep × '+Math.round(kx1-kx0)+'″ long with its back against the stair-opening railing, from the end of the counter ('+kx0+'″) to the edge of the landing ('+kx1+'″), with rounded arms and cushions on short dark wood legs, three leaning back cushions and three throw pillows (two green, one cream) set at casual angles.</li>';
-  var fa=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,9,10),mats.dark); fa.position.set(20,SLAB_T+36+4.5,17); topDyn.add(fa);
-  box(topDyn,19.4,20.6,SLAB_T+44,SLAB_T+45.2,17,25,mats.dark,null);
-  box(topDyn,52,76,SLAB_T+35.8,SLAB_T+36.4,14,34.2,mats.dark,null);
-  [[58,19],[70,19],[58,29],[70,29]].forEach(function(p){
+  var fa=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,9,10),mats.dark); fa.position.set(20,SLAB_T+36+4.5,CD-21); topDyn.add(fa);
+  box(topDyn,19.4,20.6,SLAB_T+44,SLAB_T+45.2,CD-21,CD-13,mats.dark,null);
+  box(topDyn,52,76,SLAB_T+35.8,SLAB_T+36.4,CD-24,CD-3.8,mats.dark,null);
+  [[58,CD-19],[70,CD-19],[58,CD-9],[70,CD-9]].forEach(function(p){
     var b=new THREE.Mesh(new THREE.RingGeometry(1.6,3.2,24),new THREE.MeshBasicMaterial({color:0xcccccc,side:THREE.DoubleSide}));
     b.rotation.x=-Math.PI/2; b.position.set(p[0],SLAB_T+36.5,p[1]); topDyn.add(b);
   });
@@ -1048,12 +1057,12 @@ function buildDynamic(){
     (diag
       ?'<li>Headroom 80″ (6′8″) all the way up: the red plane is the minimum. The slab underside is cut diagonally along it from '+xA.toFixed(0)+'″ to '+xB.toFixed(0)+'″ from the west wall, ending in a knife edge.</li>'
       :'<li>Headroom '+clr+'″ at the lowest point under the slab (min 6′8″ = 80″). The floor opening starts at the 2nd riser.</li>')+
-    '<li>Floor opening '+Math.round((L.wind?LX:L.o1)-ox)+'″ × '+L.WID+'″ with a 36″ solid rusted steel guard (5/16″ plate) along the south edge of the opening only (east to west), running right up to the end of the counter</li>'+
+    '<li>Floor opening '+Math.round((L.wind?LX:L.o1)-ox)+'″ × '+L.WID+'″ with a solid rusted steel guard (5/16″ plate) along the south edge of the opening only (east to west), running right up to the end of the counter. The plate is bolted to the inside face of the opening rather than set on top of the floor: it rises 36″ above the floor and hangs 10″ below it, with two rows of exposed hex bolts (3″ and 7″ below the floor, about every 16″) through the plate into the floor joist.</li>'+
     (L.wind
       ?'<li>Winder turn: the top step starts at the south edge of the landing (z 36″) and 3 winders turn 90° left in the 36″ × 36″ corner. Depth at the 12″ walkline is 6.3″ and 0″ at the inside corner. Utah wants 10″ at 12″ and at least 6″ everywhere, so this turn does not meet the winder rule as drawn. A compliant turn needs about 56″ × 56″ (5 winders at 18° around a point 20″ off the inside corner). Handrail around the turn is not drawn.</li>'
       :'<li>Top landing '+L.LAND+'″ deep, bottom landing clear of the first riser</li>');
   var c=document.getElementById('counterSpec');
-  c.innerHTML='<li>'+cl+'″ long × 38″ deep × 36″ high along the north wall from the west wall</li>'+
+  c.innerHTML='<li>'+cl+'″ long × '+CD+'″ deep × 36″ high along the north wall from the west wall</li>'+
     (notch?'<li>Cantilever: the last '+Math.round(cl-xB)+'″ floats over the stair, fixed to the wall (needs an engineer). Its underside is cut along the red plane and ends '+(yh(cl)-SLAB_T).toFixed(1)+'″ above the floor. Doors and toe kick stay on the room side.</li>':'')+
     '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, a 24″ pull-out trash drawer with a shallow drawer above it under the cooktop, then two 21″ drawer banks to the east end. Toe kick stays on all of it.</li>'+
     '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop 52″ from the west end (24″ × 20″), both toward the room side as in your sketch</li>'+
@@ -1070,7 +1079,7 @@ function buildDynamic(){
   }else if(north){
     w.innerHTML='<b>Conflict:</b> a code stair needs a '+L.RUN+'″ run ('+(ut?'Utah IRC':'national IRC')+'), but your sketch shows about 98″. With a flat floor cut the opening starts '+L.o0+'″ from the west wall, so the counter shrinks from '+CLEN+'″ to '+cl+'″ and the window ends up over the stair opening instead of the counter. Try the diagonal floor cut, or “South wall”.';
   }else{
-    w.innerHTML='The code stair now sits on the south wall, so the '+CLEN+'″ counter stays intact with a 68″ aisle between counter and stair opening. Entry door swing is clear of the opening.';
+    w.innerHTML='The code stair now sits on the south wall, so the '+CLEN+'″ counter stays intact with a '+(W-36-CD)+'″ aisle between counter and stair opening. Entry door swing is clear of the opening.';
   }
 }
 
