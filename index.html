@@ -617,8 +617,9 @@ mats.cab=lam(0xf7f5f0);
   // hinged on the oven side so the open door stays clear of the counter stools, handle toward window 1; the freezer door is drawn
   // level with the drawers under the oven (Bosch's real freezer door may be a little shorter)
   var fy0=F+4, fyS=F+32.25, fy1=F+73.875;
-  box(g,FA+0.2,FB-0.2,fy0+0.1,fyS-0.15,z0-0.8,z0,wh,eDark);   // freezer door
-  box(g,FA+0.2,FB-0.2,fyS+0.15,fy1,z0-0.8,z0,wh,eDark);       // fridge door
+  box(g,FA+0.2,FB-0.2,fy0+0.1,fyS-0.35,z0-0.8,z0,wh,eDark);   // freezer door
+  box(g,FA+0.2,FB-0.2,fyS+0.35,fy1,z0-0.8,z0,wh,eDark);       // fridge door
+  box(g,FA,FB,fyS-0.35,fyS+0.35,z0-0.5,z0,mats.dark,null);    // dark reveal between the freezer and fridge doors
   box(g,FB-2.35,FB-1.65,F+40,F+62,z0-1.7,z0-0.8,mats.dark,null);  // fridge handle, east edge
   hbar(FA+7,FB-7,fyS-2.6);                                       // freezer handle
   // Wolf 24″ E Series Transitional ovens: stainless face, black glass window and control strip, bar handle
@@ -636,8 +637,9 @@ mats.cab=lam(0xf7f5f0);
   oven(F+32.375,F+55.875);   // SO2450TE/S/T single oven, 23½″ tall
   oven(F+56,fy1);            // SPO2450TE/S/T speed oven (convection microwave), 17⅞″ tall, top level with the fridge
   // upper cabinets over both columns, 74″ to the ceiling, one door each, handles low and toward the middle seam
-  door(OA,OB,TOP+0.25,CEIL-1,OB-2,TOP+2.5,6);
-  door(FA,FB,TOP+0.25,CEIL-1,FA+2,TOP+2.5,6);
+  box(g,XA,XB,fy1,TOP+0.75,z0-0.5,z0,mats.dark,null);       // dark reveal line under the upper cabinets, across both columns
+  door(OA,OB,TOP+0.75,CEIL-1,OB-2,TOP+3,6);
+  door(FA,FB,TOP+0.75,CEIL-1,FA+2,TOP+3,6);
 })();
 
 // round counter table (Arhaus Saint Germain, 30″ diameter, 36″ high, espresso stone top, bronze pedestal) near the south wall, east of the fridge column, with a small stool on each side
