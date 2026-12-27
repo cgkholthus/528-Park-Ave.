@@ -969,10 +969,12 @@ function buildDynamic(){
   handle(20,8,cb-3.2); handle(19.2,0.9,cb-10); handle(20.8,0.9,cb-10);
   front(32.2,49.8,fy0,fy1); handle(41,10,fy1-2.2);                     // 18″ panel-ready dishwasher, one full-height cabinet panel
   front(50,52,fy0,fy1);                                                // 2″ filler
-  // under the cooktop (the oven moved to the Wolf column on the south wall): a shallow drawer over a pull-out trash drawer
-  front(52.2,75.8,cb-6.2,fy1); handle(64,10,cb-3.2);
-  front(52.2,75.8,fy0,cb-6.6); handle(64,10,cb-8.8);
-  stack(76,97,3); stack(97,118,3);                                     // more drawers east of the stove
+  // cooktop centered on the north window (CKX); a 30½″ drawer bank, then under the cooktop a shallow drawer over a pull-out trash drawer, then an 11½″ drawer stack
+  var CKX=(WX0+WX1)/2;
+  stack(52,CKX-12,3);
+  front(CKX-11.8,CKX+11.8,cb-6.2,fy1); handle(CKX,10,cb-3.2);
+  front(CKX-11.8,CKX+11.8,fy0,cb-6.6); handle(CKX,10,cb-8.8);
+  stack(CKX+12,118,3);
   if(!mats.couch){mats.couch=lam(0x6b4a38);mats.couch2=lam(0x7d5a46);mats.pillowA=lam(0x4f7a5a);mats.pillowB=lam(0x356348);mats.pillowC=lam(0xe8e1d1);mats.legWood=lam(0x2e2018);}
   var kx0=CLEN, kx1=L.o1, kz0=north?L.WID+0.1:W-L.WID-34.1, kz1=kz0+34; // back against the guard, which now sits on the opening face
   var back0=north?kz0:kz1-8, back1=north?kz0+8:kz1, seat0=north?kz0+8:kz0, seat1=north?kz1:kz1-8, ky=SLAB_T+4;
@@ -1004,8 +1006,9 @@ function buildDynamic(){
   document.getElementById('couchSpec').innerHTML='<li>34″ deep × '+Math.round(kx1-kx0)+'″ long with its back against the stair-opening railing, from the end of the counter ('+kx0+'″) to the edge of the landing ('+kx1+'″), with rounded arms and cushions on short dark wood legs, three leaning back cushions and three throw pillows (two green, one cream) set at casual angles.</li>';
   var fa=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,9,10),mats.dark); fa.position.set(20,SLAB_T+36+4.5,CD-21); topDyn.add(fa);
   box(topDyn,19.4,20.6,SLAB_T+44,SLAB_T+45.2,CD-21,CD-13,mats.dark,null);
-  box(topDyn,52,76,SLAB_T+35.8,SLAB_T+36.4,CD-24,CD-3.8,mats.dark,null);
-  [[58,CD-19],[70,CD-19],[58,CD-9],[70,CD-9]].forEach(function(p){
+  var CKX=(WX0+WX1)/2; // cooktop centered on the north window over the counter
+  box(topDyn,CKX-12,CKX+12,SLAB_T+35.8,SLAB_T+36.4,CD-24,CD-3.8,mats.dark,null);
+  [[CKX-6,CD-19],[CKX+6,CD-19],[CKX-6,CD-9],[CKX+6,CD-9]].forEach(function(p){
     var b=new THREE.Mesh(new THREE.RingGeometry(1.6,3.2,24),new THREE.MeshBasicMaterial({color:0xcccccc,side:THREE.DoubleSide}));
     b.rotation.x=-Math.PI/2; b.position.set(p[0],SLAB_T+36.5,p[1]); topDyn.add(b);
   });
@@ -1064,8 +1067,8 @@ function buildDynamic(){
   var c=document.getElementById('counterSpec');
   c.innerHTML='<li>'+cl+'″ long × '+CD+'″ deep × 36″ high along the north wall from the west wall</li>'+
     (notch?'<li>Cantilever: the last '+Math.round(cl-xB)+'″ floats over the stair, fixed to the wall (needs an engineer). Its underside is cut along the red plane and ends '+(yh(cl)-SLAB_T).toFixed(1)+'″ above the floor. Doors and toe kick stay on the room side.</li>':'')+
-    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, a 24″ pull-out trash drawer with a shallow drawer above it under the cooktop, then two 21″ drawer banks to the east end. Toe kick stays on all of it.</li>'+
-    '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop 52″ from the west end (24″ × 20″), both toward the room side as in your sketch</li>'+
+    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, a 30½″ bank of three drawers, a 24″ pull-out trash drawer with a shallow drawer above it under the cooktop, then an 11½″ stack of three drawers to the east end. Toe kick stays on all of it.</li>'+
+    '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop (24″ × 20″) centered on the north window, 82½″ to 106½″ from the west end, both toward the room side as in your sketch</li>'+
     '<li>Finishes: white walls (the north wall has a light brown veneer that stops at the end of the counter, 118″), white cabinets, dark wood floor upstairs and slate floor downstairs, and a counter, north wall veneer (1½″) and the two window sills by the counter in a Taj Mahal-style quartzite: a warm cream with soft gold-gray veining and light speckle, drawn as a texture rather than a scan, so the veins stretch a little on the long faces.</li>'+
     '<li>Open shelves: 3 live-edge walnut-toned floating shelves from 2″ off the west wall right up against the cabinet stack, a full 10″ deep for most of the run with a rounded end that sweeps back to the wall so the street window stays clear</li>'+
     '<li>Upper cabinets: hung 21″ above the counter and running up to the ceiling, 39″ wide and 10″ deep off the north wall, from 3″ past the sink edge to 3″ before the window (2 tiers of 2 doors, drawn as a first pass)</li>'+
