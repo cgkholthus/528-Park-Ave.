@@ -164,9 +164,9 @@ button[aria-pressed="true"],button[aria-pressed="true"]:hover{background:var(--f
 <h2>South wall: closet, fridge, ovens</h2>
 <ul id="southSpec"><li>Everything is 23″ deep against the south wall, in the 23″ space south of the street door.</li>
 <li>West to east: a 12″ coat, vacuum and mop closet (floor to ceiling, one door), a 24″ Wolf column with the oven and speed oven stacked, then the 24″ fridge column, ending at 60″ where window 1 starts. No cabinets past it. The closet went from 18″ to 12″ to make room: 18″ + 24″ + 24″ would have run 6″ into window 1. The fully open entry door sits in front of the closet and most of the Wolf column.</li>
-<li>Refrigerator: Bosch 800 Series 24″ built-in bottom-freezer refrigerator with custom panels (B09IB91NSP), 8.3 cu ft (5.8 fridge, 2.4 freezer), 22″ wide × 21½″ deep × 69¾″ tall, in a cutout about 22 1/16″ × 70″. White cabinet panels on the fridge door and on the freezer door below it, hinged on the oven side with the handle toward window 1, so the open door swings toward the ovens and stays clear of the counter stools. The split between the two doors is drawn approximately. It replaces both Thermador columns, so there is no separate freezer.</li>
-<li>Wolf column, bottom to top: a 4″ toe kick, one deep drawer (about 28″ front) under the oven, the Wolf 24″ E Series Transitional built-in single oven (SO2450TE/S/T, 23½″ wide × 23½″ tall × 21½″ deep, 1.8 cu ft) with its door starting about 32″ off the floor, then the Wolf 24″ E Series Transitional speed oven (SPO2450TE/S/T, a 900-watt convection microwave, 23½″ × 17⅞″ × 21½″) on top, ending at 74″, level with the top of the fridge. Wolf's countertop-style 24″ microwave is 24¾″ wide and only builds in with a 30″ trim, so the speed oven is the Wolf microwave that fits a 24″ column.</li>
-<li>Open shelves above both columns, from 74″ to the ceiling: white shelves at 74″ and 86½″ (about 11″ apart), 23″ deep and flush with the cabinet faces, between the closet side and a white end panel against window 1.</li>
+<li>Refrigerator: Bosch 800 Series 24″ built-in bottom-freezer refrigerator with custom panels (B09IB91NSP), 8.3 cu ft (5.8 fridge, 2.4 freezer), 22″ wide × 21½″ deep × 69¾″ tall, in a cutout about 22 1/16″ × 70″. White cabinet panels on the fridge door and on the freezer door underneath it, hinged on the oven side with the handle toward window 1, so the open door swings toward the ovens and stays clear of the counter stools. The freezer door is drawn level with the drawers under the oven, so the two line up; Bosch's actual freezer door may be a little shorter. It replaces both Thermador columns, so there is no separate freezer.</li>
+<li>Wolf column, bottom to top: a 4″ toe kick, two drawers (about 14″ fronts each) under the oven, the Wolf 24″ E Series Transitional built-in single oven (SO2450TE/S/T, 23½″ wide × 23½″ tall × 21½″ deep, 1.8 cu ft) with its door starting about 32″ off the floor, then the Wolf 24″ E Series Transitional speed oven (SPO2450TE/S/T, a 900-watt convection microwave, 23½″ × 17⅞″ × 21½″) on top, ending at 74″, level with the top of the fridge. Wolf's countertop-style 24″ microwave is 24¾″ wide and only builds in with a 30″ trim, so the speed oven is the Wolf microwave that fits a 24″ column.</li>
+<li>Upper cabinets above both columns, from 74″ to the ceiling (about 25″ tall), 23″ deep, one white door each, flush with the closet and panels below.</li>
 <li>Two windows in the south wall, taken from your outside photo. Window 1 runs 60″ to 121″ (61″ wide) and window 2 runs 193″ to 248½″ (55½″ wide), both from your floor plan. Window 2 runs past the end of the living room into the hall, ending just past the start of the bath door. Same height as the street window: sill 36″ above the floor (table height), head 85″. Styled after your reference photos: double-hung with a meeting rail, white frame, a 4″ white casing on the room side (none on the west side of window 1, where the fridge column is hard against it), a white stool inside, and a white sill that runs through the wall and juts out a little on the outside. Only the two windows by the counter (the street window and the first north window) have stone sills.</li>
 <li>Counter table: your Arhaus Saint Germain round counter table, 30″ across and 36″ high, a dark espresso stone top on a bronze trumpet pedestal, pulled in tight to the fridge column (about 2″ off its east side) and 4″ off the south wall, with the two small 25″ stools side by side on its north (room) side, one tucked under the top and one pulled out and turned a bit, so the group stays under 40″ wide. They have padded leather seats, slightly splayed dark legs and a brass foot ring. The east stool would have hit the TV console, which is why both stools are on the north side now. The top finish is taken from your photo.</li>
 </ul>
@@ -612,10 +612,11 @@ mats.cab=lam(0xf7f5f0);
   var XA=12, XM=36, XB=60, TOP=F+74;               // TOP: both appliance zones stop here and the open shelves start
   var OA=XA, OB=XM, FA=XM, FB=XB;                    // Wolf column west (next to the closet), fridge east (against window 1)
   box(g,XA,XB,F,F+4,z0+3,z1,mats.dark,null);         // toe kick, 3″ recessed
-  box(g,XA,XB,F+4,TOP,z0,z1,wh,eDark);                // tall cabinet box behind the panels and ovens
+  box(g,XA,XB,F+4,CEIL,z0,z1,wh,eDark);               // tall cabinet box behind the panels, ovens and upper cabinets
   // Bosch 800 Series B09IB91NSP: 22″ × 69¾″ unit in a 22 1/16″ × 70″ cutout, custom white panels on the fridge door and the freezer door below it,
-  // hinged on the oven side so the open door stays clear of the counter stools, handle toward window 1 (the panel split is approximate)
-  var fy0=F+4, fyS=F+30.5, fy1=F+73.875;
+  // hinged on the oven side so the open door stays clear of the counter stools, handle toward window 1; the freezer door is drawn
+  // level with the drawers under the oven (Bosch's real freezer door may be a little shorter)
+  var fy0=F+4, fyS=F+32.25, fy1=F+73.875;
   box(g,FA+0.2,FB-0.2,fy0+0.1,fyS-0.15,z0-0.8,z0,wh,eDark);   // freezer door
   box(g,FA+0.2,FB-0.2,fyS+0.15,fy1,z0-0.8,z0,wh,eDark);       // fridge door
   box(g,FB-2.35,FB-1.65,F+40,F+62,z0-1.7,z0-0.8,mats.dark,null);  // fridge handle, east edge
@@ -629,13 +630,14 @@ mats.cab=lam(0xf7f5f0);
     box(g,x0+2.5,x1-2.5,y1-5.6,y1-4.8,zf-1.6,zf,mats.steel,eDark);            // handle
     box(g,x0+3.2,x0+3.9,y1-5.6,y1-4.8,zf-1.6,zf,mats.dark,null); box(g,x1-3.9,x1-3.2,y1-5.6,y1-4.8,zf-1.6,zf,mats.dark,null);
   };
-  box(g,OA+0.2,OB-0.2,F+4.1,F+32.125,z0-0.8,z0,wh,eDark);      // one deep drawer under the oven
-  hbar(OA+6,OB-6,F+29.4);
+  [[F+4.1,F+18],[F+18.25,F+32.1]].forEach(function(d){           // two drawers under the oven
+    box(g,OA+0.2,OB-0.2,d[0],d[1],z0-0.8,z0,wh,eDark); hbar(OA+6,OB-6,d[1]-2.6);
+  });
   oven(F+32.375,F+55.875);   // SO2450TE/S/T single oven, 23½″ tall
   oven(F+56,fy1);            // SPO2450TE/S/T speed oven (convection microwave), 17⅞″ tall, top level with the fridge
-  // open shelves over both columns, 23″ deep and flush with the cabinet faces, ends: the closet side and a white panel against window 1
-  box(g,XB-0.75,XB,TOP,CEIL,z0,z1,wh,eDark);
-  [TOP,F+86.5].forEach(function(y){ box(g,XA,XB-0.75,y,y+1.25,z0,z1,wh,eDark); });
+  // upper cabinets over both columns, 74″ to the ceiling, one door each, handles low and toward the middle seam
+  door(OA,OB,TOP+0.25,CEIL-1,OB-2,TOP+2.5,6);
+  door(FA,FB,TOP+0.25,CEIL-1,FA+2,TOP+2.5,6);
 })();
 
 // round counter table (Arhaus Saint Germain, 30″ diameter, 36″ high, espresso stone top, bronze pedestal) near the south wall, east of the fridge column, with a small stool on each side
