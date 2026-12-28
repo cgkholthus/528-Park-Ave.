@@ -954,27 +954,26 @@ function buildDynamic(){
     prism(topDyn,pts,FZ0,FZ1,mat||mats.cab,eDark); return true;
   };
   var handle=function(xc,w,y){ if(xc+w/2>cl) return; box(topDyn,xc-w/2,xc+w/2,y-0.35,y+0.35,FZ1,hz1,mats.dark,null); };
-  var stack=function(x0,x1,n){ // n stacked drawers between the toe kick and the counter
-    var gap=0.4, hh=(fy1-fy0-gap*(n-1))/n;
-    for(var i=0;i<n;i++){
-      var y0=fy0+i*(hh+gap), y1=y0+hh;
-      if(front(x0+0.2,x1-0.2,y0,y1)) handle((x0+x1)/2,Math.min(8,(x1-x0)-5),y1-2.2);
-    }
+  var hw=function(w){ return w>=30?12:(w>=15?10:Math.max(3,w-5)); };
+  var bank=function(x0,x1){ // a shallow top drawer on the same line as the sink false front, then two equal deep drawers
+    var t=cb-6.6, gap=0.4, hh=(t-fy0-gap)/2, xc=(x0+x1)/2, w=hw(x1-x0);
+    if(front(x0+0.2,x1-0.2,cb-6.2,fy1)) handle(xc,w,cb-3.2);
+    if(front(x0+0.2,x1-0.2,fy0+hh+gap,t)) handle(xc,w,t-2.2);
+    if(front(x0+0.2,x1-0.2,fy0,fy0+hh)) handle(xc,w,fy0+hh-2.2);
   };
   box(topDyn,0,cl,SLAB_T,fy0,FZ0,FZ0+0.2,mats.dark,null);              // toe kick
-  stack(0,8,3);                                                        // 8″ pull-out drawers
+  bank(0,8);                                                           // 8″ pull-out drawers
   // sink base: two doors under a false drawer front
   front(8.2,31.8,cb-6.2,fy1);
   front(8.2,19.9,fy0,cb-6.6); front(20.1,31.8,fy0,cb-6.6);
   handle(20,8,cb-3.2); handle(19.2,0.9,cb-10); handle(20.8,0.9,cb-10);
   front(32.2,49.8,fy0,fy1); handle(41,10,fy1-2.2);                     // 18″ panel-ready dishwasher, one full-height cabinet panel
   front(50,52,fy0,fy1);                                                // 2″ filler
-  // cooktop centered on the north window (CKX); a 30½″ drawer bank, then under the cooktop a shallow drawer over a pull-out trash drawer, then an 11½″ drawer stack
-  var CKX=(WX0+WX1)/2;
-  stack(52,CKX-12,3);
-  front(CKX-11.8,CKX+11.8,cb-6.2,fy1); handle(CKX,10,cb-3.2);
-  front(CKX-11.8,CKX+11.8,fy0,cb-6.6); handle(CKX,10,cb-8.8);
-  stack(CKX+12,118,3);
+  // 18″ pull-out trash (two bins) with a shallow drawer above it, next to the dishwasher
+  front(52.2,69.8,cb-6.2,fy1); handle(61,10,cb-3.2);
+  front(52.2,69.8,fy0,cb-6.6); handle(61,10,cb-8.8);
+  bank(70,82);                                                         // 12″ drawer stack
+  bank(82,118);                                                        // 36″ pots-and-pans drawers under the cooktop (cutout about 83¼″ to 105¾″)
   if(!mats.couch){mats.couch=lam(0x6b4a38);mats.couch2=lam(0x7d5a46);mats.pillowA=lam(0x4f7a5a);mats.pillowB=lam(0x356348);mats.pillowC=lam(0xe8e1d1);mats.legWood=lam(0x2e2018);}
   var kx0=CLEN, kx1=L.o1, kz0=north?L.WID+0.1:W-L.WID-34.1, kz1=kz0+34; // back against the guard, which now sits on the opening face
   var back0=north?kz0:kz1-8, back1=north?kz0+8:kz1, seat0=north?kz0+8:kz0, seat1=north?kz1:kz1-8, ky=SLAB_T+4;
@@ -1067,7 +1066,7 @@ function buildDynamic(){
   var c=document.getElementById('counterSpec');
   c.innerHTML='<li>'+cl+'″ long × '+CD+'″ deep × 36″ high along the north wall from the west wall</li>'+
     (notch?'<li>Cantilever: the last '+Math.round(cl-xB)+'″ floats over the stair, fixed to the wall (needs an engineer). Its underside is cut along the red plane and ends '+(yh(cl)-SLAB_T).toFixed(1)+'″ above the floor. Doors and toe kick stay on the room side.</li>':'')+
-    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, a 30½″ bank of three drawers, a 24″ pull-out trash drawer with a shallow drawer above it under the cooktop, then an 11½″ stack of three drawers to the east end. Toe kick stays on all of it.</li>'+
+    '<li>Base cabinets, west to east: 8″ of pull-out drawers, the 24″ sink base (two doors under a false front), an 18″ panel-ready dishwasher (one full-height cabinet panel), a 2″ filler, an 18″ pull-out trash (two bins) with a shallow drawer above it, a 12″ stack of three drawers, then a 36″ bank of pots-and-pans drawers under the cooktop (a shallow top drawer over two deep drawers) to the east end. The top drawers all line up with the false front over the sink. Toe kick stays on all of it.</li>'+
     '<li>Sink 24″ wide × 16″ front to back × 10″ deep basin, with 8″ of counter to its west (x 8″–32″), cooktop (24″ × 20″) centered on the north window, 82½″ to 106½″ from the west end, both toward the room side as in your sketch</li>'+
     '<li>Finishes: white walls (the north wall has a light brown veneer that stops at the end of the counter, 118″), white cabinets, dark wood floor upstairs and slate floor downstairs, and a counter, north wall veneer (1½″) and the two window sills by the counter in a Taj Mahal-style quartzite: a warm cream with soft gold-gray veining and light speckle, drawn as a texture rather than a scan, so the veins stretch a little on the long faces.</li>'+
     '<li>Open shelves: 3 live-edge walnut-toned floating shelves from 2″ off the west wall right up against the cabinet stack, a full 10″ deep for most of the run with a rounded end that sweeps back to the wall so the street window stays clear</li>'+
